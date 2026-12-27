@@ -103,6 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             <a href="${base}blog.html" class="dropdown-footer-link">
                                 View Full Library (25+ Articles) <i class="fas fa-arrow-right"></i>
                             </a>
+                            <br>
+                            <a href="https://fde.upendrakumar.com/" class="dropdown-footer-link" aria-label="Open interactive Roadmap to FDE playbook">
+                                Interactive Playbook: Roadmap to FDE <span aria-hidden="true">↗</span>
+                            </a>
                         </div>
                     </div>
                 </div>
