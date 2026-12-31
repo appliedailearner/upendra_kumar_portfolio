@@ -668,7 +668,7 @@
             <h4><i class="fas fa-list-ul" aria-hidden="true"></i> Contents</h4>
             <ul class="toc-list">
                 <li><a href="#three-steps" class="toc-link">Request to Price</a></li>
-                <li><a href="#ladder" class="toc-link">Execution Model</a></li>
+                <li><a href="#ladder" class="toc-link">First Yes</a></li>
                 <li><a href="#the-ask" class="toc-link">Insurer Example</a></li>
                 <li><a href="#decision-record" class="toc-link">Blueprint</a></li>
                 <li><a href="#validate" class="toc-link">Quality, Control and Cost</a></li>
@@ -708,26 +708,39 @@
 
         <p><strong>It&rsquo;s cheaper to change a page than a system.</strong> Treat the blueprint as a proposal, and let testing prove it wrong early.</p>
 
-        <h2 id="ladder"><span class="gradient-text">2. Choose the Simplest Viable Execution Model</span></h2>
+        <h2 id="ladder"><span class="gradient-text">2. Stop at the First Yes</span></h2>
 
-        <p>Microsoft&rsquo;s guidance is to &ldquo;use the lowest level of complexity that reliably meets your requirements&rdquo; (<a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center</a>). The decision tree below is my adaptation of that principle, not an official Microsoft taxonomy.</p>
+        <p>Ask these questions in order. The first yes is your answer.</p>
 
-        <figure class="tree">
-            <p class="tree-title">Which execution model fits?</p>
-            <ol>
-                <li><div class="node q">Can explicit rules meet the outcome?</div><div class="side"><span class="lab">Yes <span aria-hidden="true">&rarr;</span></span> <span class="out">Rules or traditional automation</span></div><div class="down">No <span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node q">Can one bounded inference meet it on its own?</div><div class="side"><span class="lab">Yes <span aria-hidden="true">&rarr;</span></span> <span class="out">Single model inference</span></div><div class="down">No <span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node q">Can the workflow and its branches be defined in advance?</div><div class="side"><span class="lab">Yes <span aria-hidden="true">&rarr;</span></span> <span class="out">Deterministic AI workflow</span></div><div class="down">No <span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node ">Test a bounded single agent</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node q">Does specialization provide a proven advantage?</div><div class="side"><span class="lab">Yes <span aria-hidden="true">&rarr;</span></span> <span class="out">Evaluate multi-agent coordination</span></div><div class="down">No <span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node end">Keep the simpler viable approach</div></li>
-            </ol>
-            <figcaption class="caption">Four questions, asked in order. Stop at the first model that meets the outcome.</figcaption>
-        </figure>
+        <ol class="path" role="list">
+            <li>
+                <span class="num">1</span>
+                <p><strong>Can fixed rules do the job?</strong></p>
+                <p>Use ordinary automation. You don&rsquo;t need AI.</p>
+            </li>
+            <li>
+                <span class="num">2</span>
+                <p><strong>Can one AI call do it?</strong></p>
+                <p>Use a single model call.</p>
+            </li>
+            <li>
+                <span class="num">3</span>
+                <p><strong>Can you map every step in advance?</strong></p>
+                <p>Build a fixed workflow with AI steps, also called a deterministic AI workflow.</p>
+            </li>
+            <li>
+                <span class="num">4</span>
+                <p><strong>Must the system choose its own next step?</strong></p>
+                <p>Test one agent with clear limits. Add more only if testing shows they do better.</p>
+            </li>
+            <li class="end"><p><strong>No yes at all?</strong> Narrow the scope.</p></li>
+        </ol>
 
-        <p>Treat this as a decision aid, not a maturity ladder. A fixed workflow may include tools, conditional branches, parallel work and human approval without being agentic. Running on a schedule or retrieving documents doesn&rsquo;t make it an agent either.</p>
+        <p><strong>The insurer stops at question 3.</strong> Rules alone can&rsquo;t read the documents, and one AI call can&rsquo;t also run the checks and get a person&rsquo;s review. But every step is known in advance.</p>
 
-        <p>If none of the approaches meets the outcome safely, redesign or narrow the scope.</p>
+        <p>That&rsquo;s the real test: <strong>an agent chooses its own next step.</strong> Using tools, running on a schedule or asking for approval doesn&rsquo;t make a workflow an agent.</p>
+
+        <p>This is my adaptation of Microsoft&rsquo;s advice to &ldquo;use the lowest level of complexity that reliably meets your requirements&rdquo; (<a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center</a>).</p>
 
         <h3>Nine pattern families to consider</h3>
 
