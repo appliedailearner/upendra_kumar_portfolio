@@ -688,7 +688,7 @@
 
         <ul>
             <li><strong>You may not need an agent.</strong> Start with the simplest design that could work.</li>
-            <li><strong>Test before you commit.</strong> A price built on untested assumptions is a guess.</li>
+            <li><strong>Test before you commit.</strong> In <a href="#sample-test">my own small sample</a>, one sensitive miss was enough to block release.</li>
             <li><strong>The pricier model can be the cheaper choice.</strong> In my illustrative figures, each accepted case costs $2.17 instead of $3.79.</li>
         </ul>
 
@@ -702,28 +702,9 @@
 
         <h2 id="three-steps"><span class="gradient-text">1. Don&rsquo;t Jump From Request to Price</span></h2>
 
-        <p>It&rsquo;s tempting to go straight to products and price. Make three decisions first.</p>
+        <p>It&rsquo;s tempting to go straight to products and price. First choose the pattern. Then sketch a blueprint of what the system will and won&rsquo;t do, and test it. The insurer&rsquo;s version flags missing documents but never contacts customers.</p>
 
-        <ol class="path" role="list">
-            <li>
-                <span class="num">1</span>
-                <p><strong>Choose the pattern</strong></p>
-                <p>For the insurer, that&rsquo;s a fixed workflow with AI steps. Skip this, and you may price an agent nobody needed.</p>
-            </li>
-            <li>
-                <span class="num">2</span>
-                <p><strong>Sketch the blueprint</strong></p>
-                <p>Write down what the system will do and what it won&rsquo;t. This one flags missing documents but never contacts customers. Leave that out, and the client may expect both.</p>
-            </li>
-            <li>
-                <span class="num">3</span>
-                <p><strong>Test, then design</strong></p>
-                <p>Find out how many missing documents it fails to catch, and how much time reviewers spend. Those results shape the technical design.</p>
-            </li>
-            <li class="end"><p><strong>Now you can price it.</strong> You know what it does, what it won&rsquo;t do and how well it works.</p></li>
-        </ol>
-
-        <p><strong>It&rsquo;s cheaper to change a page than a system.</strong> A blueprint is a proposal. It becomes a technical design only when tests support it, and new evidence can send you back to step 1.</p>
+        <p><strong>It&rsquo;s cheaper to change a page than a system.</strong> A blueprint is a proposal, so new evidence can send you back to the start.</p>
 
         <h2 id="ladder"><span class="gradient-text">2. Choose the Simplest Viable Approach</span></h2>
 
@@ -758,6 +739,10 @@
         <p>That&rsquo;s the real test: <strong>an agent&rsquo;s model decides what to do next.</strong> Conditional branches, tool use, scheduling, retrieval (RAG) and human review don&rsquo;t automatically make a workflow an agent.</p>
 
         <p><strong>Using several agents is a separate decision.</strong> Add them only when tests show they beat one agent, or a simpler design, by enough to repay the extra cost and coordination.</p>
+
+        <p id="real-example"><strong>Microsoft learned this on its own product.</strong> Its Azure SRE (site reliability engineering) Agent team wrote: &ldquo;We started with 100+ tools and 50+ specialized agents. We ended with 5 core tools and a handful of generalists.&rdquo;</p>
+
+        <p>One reason: problems needing more than four handoffs between agents almost always failed (<a href="https://techcommunity.microsoft.com/blog/appsonazureblog/context-engineering-lessons-from-building-azure-sre-agent/4481200/" target="_blank" rel="noopener">Microsoft&rsquo;s account</a>).</p>
 
         <p>The principle is Microsoft&rsquo;s: &ldquo;use the lowest level of complexity that reliably meets your requirements&rdquo; (<a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center</a>). The four questions are my interpretation, not an official Microsoft framework.</p>
 
@@ -830,23 +815,6 @@
 
         <p>Separately, decide whether your team or a provider runs the software that coordinates the steps, tracks each case and handles failures.</p>
 
-        <h3 id="azure-options">Azure options to test</h3>
-
-        <div class="table-scroll stack-table">
-            <table>
-                <thead><tr><th scope="col">Need</th><th scope="col">Candidates</th></tr></thead>
-                <tbody>
-                    <tr><td data-label="Need">Recognize and extract</td><td data-label="Candidates">Azure Document Intelligence in Foundry, or another suitable document-processing option</td></tr>
-                    <tr><td data-label="Need">Check rules and route</td><td data-label="Candidates">Azure Functions, Durable Functions or Logic Apps</td></tr>
-                    <tr><td data-label="Need">Control access</td><td data-label="Candidates">Microsoft Entra ID, with managed identities (no credentials to manage) where supported</td></tr>
-                    <tr><td data-label="Need">Show what&rsquo;s happening</td><td data-label="Candidates">Azure Monitor and Application Insights</td></tr>
-                    <tr><td data-label="Need">Manage API connections</td><td data-label="Candidates">API Management, only if an integration requirement justifies it</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <p>These are candidates, not a design. Check regions, data rules and price first. Choosing a service doesn&rsquo;t make a design compliant.</p>
-
         <h2 id="validate"><span class="gradient-text">5. The Cheaper Model Can Cost More</span></h2>
 
         <p id="cost"><strong>Option B&rsquo;s processing costs three times as much, yet each accepted case costs about 43% less.</strong> These figures are hypothetical, for the same 200 cases.</p>
@@ -897,9 +865,7 @@
             </li>
         </ol>
 
-        <p><strong>Match the review to the risk.</strong> In a customer story published by OpenAI, Wayfair requires supplier confirmation for low-confidence or high-risk product-data changes (<a href="https://openai.com/index/wayfair/" target="_blank" rel="noopener">OpenAI customer story</a>). It&rsquo;s vendor-published, not proof for an insurer.</p>
-
-        <p>Record each decision, its reason, the reviewer and the rule version. Keep sensitive data out of logs where you can.</p>
+        <p><strong>Match the review to the risk.</strong> Record each decision, its reason, the reviewer and the rule version. Keep sensitive data out of logs where you can.</p>
 
         <h2 id="evidence"><span class="gradient-text">6. What Must Be Proven Before You Price</span></h2>
 
@@ -937,7 +903,7 @@
 
         <ul>
             <li><a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Microsoft Azure Architecture Center: AI agent orchestration patterns</a></li>
-            <li><a href="https://openai.com/index/wayfair/" target="_blank" rel="noopener">OpenAI: Wayfair customer story</a> (vendor-published, September 25, 2026)</li>
+            <li><a href="https://techcommunity.microsoft.com/blog/appsonazureblog/context-engineering-lessons-from-building-azure-sre-agent/4481200/" target="_blank" rel="noopener">Microsoft: Context engineering lessons from building Azure SRE Agent</a></li>
             <li>From me: the <a href="2026-10-27-ai-presales-playbook-from-interest-to-next-step.html">AI pre-sales playbook</a> and <a href="https://fde.upendrakumar.com/" target="_blank" rel="noopener">Roadmap to FDE</a></li>
         </ul>
 
