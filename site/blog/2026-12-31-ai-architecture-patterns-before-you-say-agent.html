@@ -563,6 +563,19 @@
         body .blog-post-content td, body .blog-post-content th, body .record, body .blog-post-content .step-list li, body .blog-post-content .exec-row p, body .blog-post-content .glass-card p, body .blog-post-content .checklist-item, body .blog-post-content .faq-body p:not(.caption) { font-size: 1.0625rem !important; line-height: 1.6 !important; }
         body .blog-post-content h2 { margin-top: 4.5rem; letter-spacing: 0; }
         body .blog-post-content h2 .gradient-text { background: linear-gradient(135deg, #93c5fd, #c4b5fd); -webkit-background-clip: text; background-clip: text; letter-spacing: 0; }
+        /* Calm layout: one boxed element (the record); everything else is plain text and thin lines */
+        body .blog-post-content h2 .gradient-text, body .blog-post-content #executive-impact span { background: none !important; color: #93c5fd !important; -webkit-text-fill-color: #93c5fd; }
+        body .blog-post-content .exec-row { display: block; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+        body .blog-post-content .exec-row h4 { color: #93c5fd !important; margin: 0 0 0.25rem; }
+        body .blog-post-content .table-scroll, body .blog-post-content table { background: none !important; border: 0 !important; box-shadow: none !important; }
+        body .blog-post-content th { background: none !important; color: #93c5fd !important; }
+        body .blog-post-content .step-list li, body .blog-post-content .checklist-container { background: none !important; border: 0 !important; box-shadow: none !important; }
+        body .blog-post-content .checklist-container { padding: 0; }
+        body .blog-post-content .checklist-item strong { color: #cbd5e1; }
+        body .blog-post-content .faq-item { background: none; border: 0; border-top: 1px solid rgba(148, 163, 184, 0.2); border-radius: 0; margin: 0; }
+        body .blog-post-content .faq-item summary { padding: 1rem 0; font-weight: 600; }
+        body .blog-post-content .faq-body { padding: 0 0 1rem; }
+        body .blog-post-content .eli5-term { color: inherit !important; font-weight: inherit !important; border-bottom: 1px dotted #64748b !important; }
         @media (max-width: 768px) {
             .flow { grid-template-columns: 1fr; }
             .record > div { grid-template-columns: 1fr; gap: 0.25rem; }
@@ -646,7 +659,7 @@
             <div class="blog-post-meta">
                 <div><i class="fas fa-user"></i> Upendra Kumar</div>
                 <div><i class="fas fa-calendar"></i> December 31, 2026</div>
-                <div><i class="fas fa-clock"></i> 11 min read</div>
+                <div><i class="fas fa-clock"></i> 10 min read</div>
             </div>
 
             <div class="blog-post-tags">
@@ -689,25 +702,22 @@
                 <h2 id="executive-impact" style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 2.2rem; color: #f8fafc;">Executive Impact <span style="color: transparent; background: linear-gradient(90deg, #c084fc, #3b82f6); -webkit-background-clip: text; background-clip: text;">Summary</span></h2>
             </div>
             <div class="exec-rows">
-                <div class="exec-row" style="--accent: #f87171; --accent-text: #fca5a5;">
-                    <div class="exec-icon"><i class="fas fa-fire" aria-hidden="true"></i></div>
+                <div class="exec-row">
                     <div>
                         <h4>Why It Matters</h4>
-                        <p>The pattern drives the estimate, the security review and the support model. <strong>Change it after the price is agreed, and someone has to absorb the difference.</strong></p>
+                        <p>The pattern drives the estimate, the security review and the support model. Change it after the price is agreed, and someone has to absorb the difference.</p>
                     </div>
                 </div>
-                <div class="exec-row" style="--accent: #60a5fa; --accent-text: #93c5fd;">
-                    <div class="exec-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></div>
+                <div class="exec-row">
                     <div>
                         <h4>What to Do</h4>
                         <p>Fill in a one-page decision record before the high-level design. This post completes one for an insurer, and there is a blank copy to download.</p>
                     </div>
                 </div>
-                <div class="exec-row" style="--accent: #34d399; --accent-text: #6ee7b7;">
-                    <div class="exec-icon"><i class="fas fa-chart-pie" aria-hidden="true"></i></div>
+                <div class="exec-row">
                     <div>
                         <h4>What You Get</h4>
-                        <p>Fewer late redesigns, and a cost figure you can defend: <strong>cost per good result, not the size of the model bill.</strong></p>
+                        <p>Fewer late redesigns, and a cost figure you can defend: cost per good result, not the size of the model bill.</p>
                     </div>
                 </div>
             </div>
@@ -725,18 +735,9 @@
 
         <p>I work in pre-sales, so I see this choice through the estimate. A pattern looks like a technical detail. By the time you sign, it has become a set of commercial promises.</p>
 
-        <div class="table-scroll stack-table">
-            <table>
-                <thead><tr><th>Part of the deal</th><th>What an unneeded agent adds</th><th>Ask before you price</th></tr></thead>
-                <tbody>
-                    <tr><td data-label="Part of the deal">Estimate</td><td data-label="What it adds">More paths to build and test</td><td data-label="Ask before you price">Which step needs this effort?</td></tr>
-                    <tr><td data-label="Part of the deal">Security review</td><td data-label="What it adds">An identity that can act, and tools to approve</td><td data-label="Ask before you price">What may it change, and as whom?</td></tr>
-                    <tr><td data-label="Part of the deal">Contract scope</td><td data-label="What it adds">Behavior that is harder to write acceptance tests for</td><td data-label="Ask before you price">How will the customer sign this off?</td></tr>
-                    <tr><td data-label="Part of the deal">Support</td><td data-label="What it adds">Runs that stop halfway and need a person</td><td data-label="Ask before you price">Who picks up a failed run?</td></tr>
-                    <tr><td data-label="Part of the deal">Partner funding</td><td data-label="What it adds">A bigger scope to describe and then deliver</td><td data-label="Ask before you price">Does the request match what we will build?</td></tr>
-                </tbody>
-            </table>
-        </div>
+        <p>An agent you don&rsquo;t need adds paths to build and test. Security has to approve an identity that can act. Acceptance tests get harder to write, and support inherits the runs that stop halfway.</p>
+
+        <p>If partner funding is involved, you also describe a bigger scope, and then have to deliver it. So before you price, ask two things: which step needs this effort, and how will the customer sign it off?</p>
 
         <p>None of this makes agents a bad idea. It makes them a choice that needs a reason, and the reason belongs in writing before the number does.</p>
 
@@ -749,7 +750,7 @@
         <dl class="record">
             <div><dt>Baseline today</dt><dd>Not measured yet: minutes per file, and how many gaps staff miss.</dd></div>
             <div><dt>Decision</dt><dd>Use a model to identify the documents in each file. Use plain rules to compare them with the required list.</dd></div>
-            <div><dt>Simpler option rejected</dt><dd>Rules only. Scans arrive mixed and unlabelled, so rules may not recognize them. <strong>This is still an assumption.</strong></dd></div>
+            <div><dt>Simpler option rejected</dt><dd>Rules only. Scans arrive mixed and unlabelled, so rules may not recognize them. This is still an assumption.</dd></div>
             <div><dt>Bigger option rejected</dt><dd>An agent. The steps are the same for every file, so there is no path to work out.</dd></div>
             <div><dt>Deal-breakers</dt><dd>Not cleared yet: which region the files must stay in, and how long a provider may keep them.</dd></div>
             <div><dt>Limits</dt><dd>Read only. No updates to the policy system, and no contact with the customer.</dd></div>
@@ -758,17 +759,6 @@
             <div><dt>Still open</dt><dd>Who owns the required-document list.</dd></div>
             <div><dt>What would reverse it</dt><dd>If rules alone catch the same gaps on a sample of past files, drop the model.</dd></div>
         </dl>
-
-        <figure style="margin: 2rem 0;">
-            <div class="flow">
-                <div class="flow-step"><span>Starts with</span><strong>New customer file</strong></div>
-                <div class="flow-step"><span>Model</span><strong>Identify each document</strong></div>
-                <div class="flow-step"><span>Plain rules</span><strong>Compare with the required list</strong></div>
-                <div class="flow-step person"><span>Person</span><strong>Confirm or correct the flag</strong></div>
-                <div class="flow-step"><span>Ends with</span><strong>Request sent by the team</strong></div>
-            </div>
-            <figcaption class="caption" style="margin-top: 0.75rem; text-align: center;">Version one. The model reads, rules compare and a person decides.</figcaption>
-        </figure>
 
         <p>The line I would defend hardest is the last one. <strong>If nothing could reverse the decision, it was a preference.</strong></p>
 
@@ -790,13 +780,13 @@
 
         <p>The insurer needs rungs one and two. &ldquo;It runs every night&rdquo; is not a reason to climb, because a timer can start a plain model call. Neither is &ldquo;it writes a draft.&rdquo;</p>
 
-        <p><strong>The same test on a different case.</strong> My Roadmap to FDE site has <a href="https://fde.upendrakumar.com/example/#build" target="_blank" rel="noopener">an invented support assistant</a>. I rejected several cooperating agents there too, because the steps are fixed: authorize, retrieve, draft, check.</p>
+        <p>The same test works on a different case. My Roadmap to FDE site has <a href="https://fde.upendrakumar.com/example/#build" target="_blank" rel="noopener">an invented support assistant</a>. I rejected several cooperating agents there too, because the steps are fixed: authorize, retrieve, draft, check.</p>
 
-        <div class="glass-card" style="margin: 2rem 0; padding: 1.5rem 1.75rem;">
-            <p style="margin: 0; color: #e2e8f0;"><strong style="color: #7dd3fc;">The analogy.</strong> A recipe and a chef can both produce dinner. If the ingredients never change, the recipe is cheaper and gives the same result every night. You hire the chef for the nights when you don&rsquo;t know what will be in the fridge.</p>
-        </div>
+        <p>Think of a recipe and a chef. Both can produce dinner. If the ingredients never change, the recipe is cheaper and gives the same result every night. You hire the chef for the nights when you don&rsquo;t know what will be in the fridge.</p>
 
-        <h3>If your case isn&rsquo;t document intake</h3>
+        <details class="faq-item">
+            <summary>If your case isn&rsquo;t document intake</summary>
+            <div class="faq-body">
 
         <p>Match the main job to a row. The Azure column is a place to start looking, not a recommendation.</p>
 
@@ -811,6 +801,8 @@
                 </tbody>
             </table>
         </div>
+            </div>
+        </details>
 
         <h2 id="deal-breakers"><span class="gradient-text">Clear the Deal&#8209;Breakers in Week One</span></h2>
 
@@ -823,7 +815,7 @@
             <li>Does the contract cover this specific feature, or only the product in general?</li>
         </ul>
 
-        <p><strong>A current example.</strong> OpenAI&rsquo;s Agents API runs the agent&rsquo;s coordinating software for you. Its documentation says it &ldquo;currently supports data residency only in the United States and does not support Zero Data Retention.&rdquo; (<a href="https://developers.openai.com/api/docs/guides/agents-api" target="_blank" rel="noopener">OpenAI docs</a>, checked 31 December 2026)</p>
+        <p>Take a current example. OpenAI&rsquo;s Agents API runs the agent&rsquo;s coordinating software for you. Its documentation says it &ldquo;currently supports data residency only in the United States and does not support Zero Data Retention.&rdquo; (<a href="https://developers.openai.com/api/docs/guides/agents-api" target="_blank" rel="noopener">OpenAI docs</a>, checked 31 December 2026)</p>
 
         <p>If the insurer must keep files in the EU or India, that option is gone. Finding out takes five minutes in week one. In month three, it is a redesign.</p>
 
@@ -833,19 +825,19 @@
 
         <div class="table-scroll stack-table">
             <table>
-                <thead><tr><th>Question</th><th>Weak answer</th><th>Answer you can audit</th></tr></thead>
+                <thead><tr><th>Question</th><th>The insurer&rsquo;s answer</th></tr></thead>
                 <tbody>
-                    <tr><td data-label="Question">Who reviews?</td><td data-label="Weak answer">&ldquo;The business&rdquo;</td><td data-label="Answer you can audit">The intake team lead, with a named deputy</td></tr>
-                    <tr><td data-label="Question">What triggers it?</td><td data-label="Weak answer">&ldquo;Risky cases&rdquo;</td><td data-label="Answer you can audit">Every flag on a file, before the customer is contacted</td></tr>
-                    <tr><td data-label="Question">What do they check?</td><td data-label="Weak answer">&ldquo;Quality&rdquo;</td><td data-label="Answer you can audit">The document really is missing, and this policy type requires it</td></tr>
-                    <tr><td data-label="Question">What if it fails?</td><td data-label="Weak answer">&ldquo;Escalate&rdquo;</td><td data-label="Answer you can audit">Correct the flag, or pass the file to the exceptions owner</td></tr>
-                    <tr><td data-label="Question">What if nobody answers?</td><td data-label="Weak answer">&ldquo;It goes through&rdquo;</td><td data-label="Answer you can audit">The file waits and the team lead is told. Silence never means yes</td></tr>
-                    <tr><td data-label="Question">What is recorded?</td><td data-label="Weak answer">&ldquo;Logs&rdquo;</td><td data-label="Answer you can audit">The flag, the decision, the reviewer and the reason</td></tr>
+                    <tr><td data-label="Question">Who reviews?</td><td data-label="The insurer&rsquo;s answer">The intake team lead, with a named deputy</td></tr>
+                    <tr><td data-label="Question">What triggers it?</td><td data-label="The insurer&rsquo;s answer">Every flag on a file, before the customer is contacted</td></tr>
+                    <tr><td data-label="Question">What do they check?</td><td data-label="The insurer&rsquo;s answer">The document really is missing, and this policy type requires it</td></tr>
+                    <tr><td data-label="Question">What if it fails?</td><td data-label="The insurer&rsquo;s answer">Correct the flag, or pass the file to the exceptions owner</td></tr>
+                    <tr><td data-label="Question">What if nobody answers?</td><td data-label="The insurer&rsquo;s answer">The file waits and the team lead is told. Silence never means yes</td></tr>
+                    <tr><td data-label="Question">What is recorded?</td><td data-label="The insurer&rsquo;s answer">The flag, the decision, the reviewer and the reason</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <p><strong>Not everything needs a person.</strong> Wayfair uses a model to correct product details. High-confidence changes go straight in, and the supplier is told. Low-confidence or high-risk changes wait for the supplier. (<a href="https://openai.com/index/wayfair" target="_blank" rel="noopener">OpenAI: Wayfair</a>, a vendor-published story)</p>
+        <p>Not everything needs a person. Wayfair uses a model to correct product details. High-confidence changes go straight in, and the supplier is told. Low-confidence or high-risk changes wait for the supplier. (<a href="https://openai.com/index/wayfair" target="_blank" rel="noopener">OpenAI: Wayfair</a>, a vendor-published story)</p>
 
         <p>The approval rule follows the cost of being wrong. For actions that matter, check permission before the tool runs. A log only tells you afterwards.</p>
 
@@ -910,18 +902,17 @@
 
         <p>If someone can name it, you know exactly where the agent belongs. If nobody can, you have just made the project cheaper, easier to test and easier to approve.</p>
 
-        <p><strong>What to do next:</strong> take one AI idea already in your pipeline and fill in the page. The lines you can&rsquo;t complete are your next customer conversation.</p>
+        <p>Next, take one AI idea already in your pipeline and fill in the page. The lines you can&rsquo;t complete are your next customer conversation.</p>
 
-        <p><strong>Where it fits:</strong> in my <a href="https://fde.upendrakumar.com/" target="_blank" rel="noopener">Roadmap to FDE</a>, this page sits between the outcome spec from <a href="https://fde.upendrakumar.com/roadmap/discover/" target="_blank" rel="noopener">Discover</a> and the design review in <a href="https://fde.upendrakumar.com/roadmap/build/" target="_blank" rel="noopener">Build</a>.</p>
+        <p>In my <a href="https://fde.upendrakumar.com/" target="_blank" rel="noopener">Roadmap to FDE</a>, this page sits between the outcome spec from <a href="https://fde.upendrakumar.com/roadmap/discover/" target="_blank" rel="noopener">Discover</a> and the design review in <a href="https://fde.upendrakumar.com/roadmap/build/" target="_blank" rel="noopener">Build</a>.</p>
 
         <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
             <a href="../assets/downloads/AI_Pattern_Decision_Record.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download the Decision Record (PDF)</a>
-            <a href="2026-10-27-ai-presales-playbook-from-interest-to-next-step.html" class="btn btn-outline">Read the Discovery Post</a>
         </div>
 
         <h2 id="quick-answers"><span class="gradient-text">Questions Leaders Ask</span></h2>
 
-        <details class="faq-item" open>
+        <details class="faq-item">
             <summary>What if the customer insists on an agent?</summary>
             <div class="faq-body">
                 <p><strong style="color: #f8fafc;">Agree on the goal, then ask which step can’t be written down in advance.</strong> If they can name one, scope the agent to that step. If they can’t, offer version one without it, and write down what would trigger version two.</p>
