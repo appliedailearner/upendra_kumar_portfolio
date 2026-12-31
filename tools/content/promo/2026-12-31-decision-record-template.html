@@ -1,43 +1,53 @@
 <!DOCTYPE html>
-<!-- Source of site/assets/downloads/AI_Pattern_Decision_Record.pdf. Print to one A4 page. -->
-<html lang="en"><head><meta charset="utf-8"><title>AI Pattern Decision Record</title>
+<!-- Source of site/assets/downloads/AI_Pattern_Decision_Record.pdf. Two A4 pages: blank template, completed insurer example. -->
+<html lang="en"><head><meta charset="utf-8"><title>One-Page AI Solution Blueprint</title>
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 12mm 14mm 9mm; width: 210mm; height: 296mm; font: 9.5pt/1.35 Arial, sans-serif; color: #0f172a; display: flex; flex-direction: column; }
-h1 { font-size: 19pt; margin: 0 0 1mm; }
+body { margin: 0; font: 9.5pt/1.4 Arial, sans-serif; color: #0f172a; }
+.page { width: 210mm; height: 296mm; padding: 12mm 14mm 9mm; display: flex; flex-direction: column; }
+.page + .page { break-before: page; }
+h1 { font-size: 18pt; margin: 0 0 1mm; }
 .sub { color: #475569; margin: 0 0 3mm; }
-h2 { font-size: 10pt; color: #1d4ed8; margin: 3mm 0 1.2mm; }
-.row { display: grid; gap: 3mm; flex: 1; }
-.two { grid-template-columns: 1fr 1fr; } .three { grid-template-columns: 2fr 1fr 1fr; flex: none; }
-.box { border: 1px solid #cbd5e1; border-radius: 2mm; padding: 2mm 3mm; }
+.top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3mm; }
+.box { border: 1px solid #94a3b8; border-radius: 2mm; padding: 2mm 3mm; min-height: 12mm; }
+h2 { font-size: 11pt; color: #1d4ed8; margin: 4mm 0 1.5mm; }
+.section { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
 .box b { display: block; } .box span { color: #475569; font-size: 8.5pt; }
-.three .box { height: 13mm; }
-table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #cbd5e1; padding: 1.3mm 2.5mm; text-align: left; } th { background: #e2e8f0; }
-td:not(:first-child) { width: 36%; } td + td + td { width: 20%; }
-.cost { border: 1px solid #cbd5e1; border-radius: 2mm; padding: 2.5mm 3mm; }
-.rule { margin: 3mm 0 0; padding: 2mm 3mm; background: #eff6ff; border-left: 1mm solid #1d4ed8; font-weight: 700; }
-footer { margin-top: 2mm; color: #475569; font-size: 8pt; }
+table { width: 100%; border-collapse: collapse; margin-top: 3mm; } th, td { border: 1px solid #94a3b8; padding: 1.6mm 2.5mm; text-align: left; vertical-align: top; width: 25%; } th { background: #e2e8f0; }
+.blank td { height: 9mm; }
+footer { margin-top: 3mm; color: #475569; font-size: 8pt; }
 </style></head><body>
-<h1>AI Pattern Decision Record</h1>
-<p class="sub">Fill this in before the high-level design and before the estimate. If a line is unknown, write &ldquo;open&rdquo; and name an owner.</p>
-<div class="row three"><div class="box"><b>Use case</b></div><div class="box"><b>Baseline today</b><span>Measured?</span></div><div class="box"><b>Owner and date</b></div></div>
-<h2>1. The decision</h2>
-<div class="box" style="flex:1"><b>Pattern chosen</b><span>Rules, one model call, model with approved sources, one agent, or several agents</span></div>
-<div class="row two" style="margin-top:3mm"><div class="box"><b>Simpler option rejected</b><span>Why is it not enough? Is that proved or assumed?</span></div><div class="box"><b>Bigger option rejected</b><span>What would it add that we do not need yet?</span></div></div>
-<h2>2. Deal-breakers</h2>
-<table><tr><th>Question</th><th>Answer</th><th>Confirmed by</th></tr>
-<tr><td>Where may data be stored and processed?</td><td></td><td></td></tr>
-<tr><td>How long may a provider keep it?</td><td></td><td></td></tr>
-<tr><td>Whose account does it run as?</td><td></td><td></td></tr>
-<tr><td>Does the contract cover this feature?</td><td></td><td></td></tr></table>
-<h2>3. Control</h2>
-<div class="row two"><div class="box"><b>Limits</b><span>What may it read, change or send? What is off limits?</span></div><div class="box"><b>Who decides</b><span>Reviewer, trigger, checks, fallback, if nobody answers, record</span></div></div>
-<h2>4. Cost and scope</h2>
-<div class="cost">(running cost ________ + checking cost ________) &divide; good results ________ = <b>cost per good result ________</b></div>
-<div class="row two" style="margin-top:3mm"><div class="box"><b>What the price covers</b></div><div class="box"><b>What the price leaves out</b></div></div>
-<h2>5. Doubt</h2>
-<div class="row two"><div class="box"><b>Still open</b><span>Item, owner, date</span></div><div class="box"><b>What would reverse this decision</b><span>Name the evidence. If nothing could, it is a preference.</span></div></div>
-<p class="rule">No agent in the estimate until someone names the step we can&rsquo;t write down in advance.</p>
-<footer>Upendra Kumar &middot; Worked example: portfolio.upendrakumar.com/blog.html</footer>
+<section class="page blank">
+<h1>One-Page AI Solution Blueprint</h1>
+<p class="sub">A proposal, not an approved design. If something is unknown, write &ldquo;open&rdquo; and name an owner.</p>
+<div class="top"><div class="box"><b>Opportunity</b></div><div class="box"><b>Owner</b></div><div class="box"><b>Date and version</b></div></div>
+<h2>1. Business and workflow</h2>
+<div class="section"><div class="box"><b>Outcome, users and baseline</b><span>What should improve, for whom, and what is measured today?</span></div><div class="box"><b>Pattern and alternatives</b><span>Execution model, supporting patterns, and simpler options to compare</span></div></div>
+<h2>2. Data, runtime and integration</h2>
+<div class="section"><div class="box"><b>Data and access</b><span>Sources, owners, access, region, retention and output audience</span></div><div class="box"><b>Runtime and permitted actions</b><span>Delivery route, who runs it, state, integrations, and what it must not do</span></div></div>
+<h2>3. Controls and evaluation</h2>
+<div class="section"><div class="box"><b>Human review</b><span>Reviewer, trigger, criteria, fallback and record</span></div><div class="box"><b>Measures and acceptance criteria</b><span>Quality, latency, security, recovery, and cost per accepted result</span></div></div>
+<h2>4. Risks and next decision</h2>
+<table><tr><th scope="col">Material unknown</th><th scope="col">Owner</th><th scope="col">Evidence required</th><th scope="col">Decision it could change</th></tr>
+<tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>
+<footer>Cost per accepted result = total in-scope cost &divide; results that pass the agreed acceptance criteria. &middot; Upendra Kumar, portfolio.upendrakumar.com</footer>
+</section>
+<section class="page">
+<h1>Completed Example: Insurer Document Intake, V1</h1>
+<p class="sub">Illustrative only. Not client evidence and not an approved design.</p>
+<div class="top"><div class="box"><b>Opportunity</b>Flag missing documents in customer packs</div><div class="box"><b>Owner</b>Intake owner (to be named)</div><div class="box"><b>Date and version</b>31 December 2026, draft 1</div></div>
+<h2>1. Business and workflow</h2>
+<div class="section"><div class="box"><b>Outcome, users and baseline</b>Identify missing documents from scanned packs and present the findings to intake staff. Current handling time and error baseline: open.</div><div class="box"><b>Pattern and alternatives</b>Deterministic AI workflow, supported by document extraction, human review and enterprise integration. Compare rules-only, specialist extraction and model-based approaches.</div></div>
+<h2>2. Data, runtime and integration</h2>
+<div class="section"><div class="box"><b>Data and access</b>Approved case files and versioned document rules. Open: source ownership, access, region, retention and output audience.</div><div class="box"><b>Runtime and permitted actions</b>Prefer the existing intake application with application-managed orchestration, subject to validation. No writes to the core policy system, no automated customer contact and no eligibility decisions.</div></div>
+<h2>3. Controls and evaluation</h2>
+<div class="section"><div class="box"><b>Human review</b>Intake staff confirm every proposed flag and resolve uncertain cases. A missed approval holds or escalates the case. Unflagged cases are sampled. Record the decision, reason, reviewer and version.</div><div class="box"><b>Measures and acceptance criteria</b>Extraction accuracy, precision, recall, latency, security, recovery and cost per accepted case. Thresholds: open, to be agreed with the business.</div></div>
+<h2>4. Risks and next decision</h2>
+<table><tr><th scope="col">Material unknown</th><th scope="col">Owner</th><th scope="col">Evidence required</th><th scope="col">Decision it could change</th></tr>
+<tr><td>Handling time and error baseline</td><td>Intake owner</td><td>Measured sample of authorized, representative cases</td><td>Whether the project is worth funding</td></tr>
+<tr><td>Region, retention and access</td><td>Security and data owners</td><td>Confirmed handling requirements and service coverage</td><td>Which services and runtime remain eligible</td></tr>
+<tr><td>Whether a model is needed</td><td>Engineering</td><td>Same-case comparison of the alternatives</td><td>Drop the model if simpler methods reliably meet the criteria</td></tr></table>
+<footer>Method: portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html</footer>
+</section>
 </body></html>

@@ -1,24 +1,24 @@
-# Promo pack: Pattern, Blueprint, Design: How Great Architects Scope AI Without Over-Engineering
+# Promo pack: Enterprise AI Architecture Patterns: From Business Workflow to Solution Blueprint
 
 Post URL: https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html
 
 ## Beehiiv newsletter draft
 
 ```text
-Subject: Pattern, blueprint, design: scope AI in that order
+Subject: Does this AI project need an agent?
 
 Team,
 
-Scope AI in three steps: pick the pattern, sketch the blueprint, then design. Skip a step, and you price a guess.
+Let the work decide what an enterprise AI solution looks like, not the platform or the number of agents in it.
 
-**Why it matters:** Teams either stay vague or design too much too soon. Both put a price on things nobody has checked.
+**Why it matters:** Unnecessary autonomy adds cost, security exposure and operational complexity. Too little capability can leave the problem unsolved.
 
 In my latest post, I break down:
-*   **The Example:** An insurer asks for an agent. Version one doesn't need one.
-*   **The Blueprint:** One completed page, including the simpler option rejected and what would reverse the choice.
-*   **The Rule:** No agent in the estimate until someone names the step we can't write down in advance.
+*   **The Choice:** Four questions that separate rules, a single model call, a fixed AI workflow and an agent.
+*   **The Example:** An insurer asks for an agent. Version one, as scoped, doesn't need one.
+*   **The Blueprint:** Four sections on one page, with the unknowns left visible.
 
-There is a blank copy of the page to download.
+There is a blank copy of the page to download, plus the completed insurer example.
 
 👉 [Read the full article here](https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html)
 
