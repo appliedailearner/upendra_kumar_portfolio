@@ -580,6 +580,18 @@
             .pair { gap: 0.5rem; }
             .pair .box { flex-direction: column; text-align: center; }
         }
+        .cards li > i { display: inline-block !important; margin: 0 0.5rem 0.4rem 0 !important; font-size: 1.1875rem !important; }
+        .cards li > strong { display: inline !important; }
+        .cards li > span { display: block; }
+        .blog-post-content .checks { list-style: none; padding: 0; margin: 1.5rem 0 2rem; max-width: 43rem; }
+        body .blog-post-content > ul.checks > li { display: flex; gap: 0.85rem; align-items: baseline; margin: 0; padding: 0.55rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.18); font-size: 1.0625rem !important; line-height: 1.5 !important; }
+        .checks li > i { width: 1.25rem; flex: none; color: #93c5fd; text-align: center; }
+        body .blog-post-content .table-scroll.sheet { border: 1px solid rgba(96, 165, 250, 0.45) !important; border-top: 4px solid #60a5fa !important; padding: 0 0.25rem; }
+        .here { display: block; font-size: 1.0625rem; font-weight: 700; color: #fbbf24; }
+        .endbox { max-width: 43rem; margin: 2.5rem 0; padding: 1.5rem; background: #16223b; border-left: 4px solid #34d399; border-radius: 10px; }
+        body .blog-post-content .endbox p { font-size: 1.1875rem !important; line-height: 1.6 !important; margin: 0 0 0.75rem; }
+        body .blog-post-content .endbox p.rule { font-weight: 600; color: #f1f5f9 !important; }
+        body .blog-post-content .endbox p:last-child { margin: 0; }
         /* Smooth scrolling stops short of linked sections when web fonts load mid-scroll */
         html { scroll-behavior: auto; }
         .anchor { display: block; }
@@ -719,9 +731,9 @@
         </div>
 
         <ul class="cards three" role="list">
-            <li><i class="fas fa-stairs" aria-hidden="true"></i><strong>Start simple.</strong> Microsoft&rsquo;s <a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center</a> advises the lowest level of complexity that reliably meets your requirements.</li>
-            <li><i class="fas fa-flask" aria-hidden="true"></i><strong>Test before you commit.</strong> One serious miss can keep a release closed, even when most cases pass.</li>
-            <li><i class="fas fa-tag" aria-hidden="true"></i><strong>Price the result, not the call.</strong> A model that costs more to run can cost less per accepted case.</li>
+            <li><i class="fas fa-stairs" aria-hidden="true"></i><strong>Start simple</strong><span>Use the least complex design that works. <a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Microsoft&rsquo;s advice</a></span></li>
+            <li><i class="fas fa-flask" aria-hidden="true"></i><strong>Test first</strong><span>One serious miss can block a release.</span></li>
+            <li><i class="fas fa-tag" aria-hidden="true"></i><strong>Price results</strong><span>A costlier model can cost less per accepted case.</span></li>
         </ul>
 
         <h2 id="three-steps"><span class="gradient-text">1. Don&rsquo;t Jump From Request to Price</span></h2>
@@ -731,9 +743,9 @@
         <p>Three terms keep the discussion clear:</p>
 
         <ul class="cards three" role="list">
-            <li><i class="fas fa-shapes" aria-hidden="true"></i><strong>Pattern:</strong> the general shape of a solution.</li>
-            <li><i class="fas fa-map" aria-hidden="true"></i><strong>Blueprint:</strong> how that shape fits one client&rsquo;s work, including what you do not know yet.</li>
-            <li><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i><strong>Design:</strong> how you will build and run it, once tests support it.</li>
+            <li><i class="fas fa-shapes" aria-hidden="true"></i><strong>Pattern</strong><span>The general shape of a solution.</span></li>
+            <li><i class="fas fa-map" aria-hidden="true"></i><strong>Blueprint</strong><span>That shape fitted to one client, gaps included.</span></li>
+            <li><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i><strong>Design</strong><span>How to build and run it, once tested.</span></li>
         </ul>
 
         <p>One question separates a workflow from an agent: who decides what happens next?</p>
@@ -754,7 +766,7 @@
             <ol role="list">
                 <li><div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div><span class="who">Question 1</span>Can ordinary software meet the requirement?</div></div><div class="branch"><span class="lab">Yes</span><div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div><span class="who">Use</span>Rules and conventional automation.</div></div></div></li>
                 <li><span class="came">No</span><div class="box ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><div><span class="who">Question 2</span>Can one bounded AI call do the AI task?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><div><span class="who">Use</span>One model call, with set input, output and limits.</div></div></div></li>
-                <li><span class="came">No</span><div class="box ai"><i class="fas fa-diagram-project" aria-hidden="true"></i><div><span class="who">Question 3</span>Can software define the steps in advance?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-diagram-project" aria-hidden="true"></i><div><span class="who">Use</span>A fixed workflow with AI steps.</div></div></div></li>
+                <li><span class="came">No</span><div class="box ai"><i class="fas fa-diagram-project" aria-hidden="true"></i><div><span class="here">&#9733; The insurer stops here</span><span class="who">Question 3</span>Can software define the steps in advance?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-diagram-project" aria-hidden="true"></i><div><span class="who">Use</span>A fixed workflow with AI steps.</div></div></div></li>
                 <li><span class="came">No</span><div class="box ai"><i class="fas fa-robot" aria-hidden="true"></i><div><span class="who">Question 4</span>Must the model plan or choose tools as it goes?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-robot" aria-hidden="true"></i><div><span class="who">Use</span>A single agent with clear limits, tested first.</div></div></div></li>
                 <li><span class="came">No</span><div class="box stop"><i class="fas fa-rotate-left" aria-hidden="true"></i><div><span class="who">None fit</span>Rethink the workflow or narrow the scope.</div></div></li>
             </ol>
@@ -764,7 +776,12 @@
 
         <span class="anchor" id="real-example"></span>
 
-        <p>Microsoft&rsquo;s <a href="https://techcommunity.microsoft.com/blog/appsonazureblog/context-engineering-lessons-from-building-azure-sre-agent/4481200/" target="_blank" rel="noopener">Azure SRE Agent team</a> reported: &ldquo;We started with 100+ tools and 50+ specialized agents. We ended with 5 core tools and a handful of generalists.&rdquo;</p>
+        <p>Microsoft&rsquo;s <a href="https://techcommunity.microsoft.com/blog/appsonazureblog/context-engineering-lessons-from-building-azure-sre-agent/4481200/" target="_blank" rel="noopener">Azure SRE Agent team</a> learned this by cutting back:</p>
+
+        <div class="pair" role="group" aria-label="Before and after">
+            <div class="box stop"><i class="fas fa-layer-group" aria-hidden="true"></i><div><strong>100+ tools</strong>50+ specialized agents, at the start</div></div>
+            <div class="box done"><i class="fas fa-circle-check" aria-hidden="true"></i><div><strong>5 core tools</strong>A handful of generalists, at the end</div></div>
+        </div>
 
         <p>The insurer stops at Question 3. Rules alone cannot read scanned documents, but every step after reading them is known in advance.</p>
 
@@ -773,14 +790,14 @@
         <p>Once you know how much autonomy you need, pick the structure. These five are common, summarized from <a href="https://www.thefrontendcompany.com/posts/ai-agent-architecture" target="_blank" rel="noopener">The Frontend Company&rsquo;s analysis</a>.</p>
 
         <div class="table-scroll stack-table patterns-table">
-            <table>
-                <thead><tr><th scope="col">Pattern</th><th scope="col">Cost profile</th><th scope="col">Latency</th><th scope="col">Debuggability</th><th scope="col">Reach for it when</th></tr></thead>
+            <table aria-label="Five common architecture patterns">
+                <thead><tr><th scope="col">Pattern</th><th scope="col">Cost</th><th scope="col">Use when</th></tr></thead>
                 <tbody>
-                    <tr><td data-label="Pattern">Pipeline (Deterministic Workflow)</td><td data-label="Cost profile">Lowest, predictable</td><td data-label="Latency">Predictable</td><td data-label="Debuggability">Highest (test per step)</td><td data-label="Reach for it when">Steps and branches are known in advance</td></tr>
-                    <tr><td data-label="Pattern">Single agent + tools</td><td data-label="Cost profile">Low</td><td data-label="Latency">Low to medium</td><td data-label="Debuggability">High (single transcript)</td><td data-label="Reach for it when">One domain, few tools, runtime routing needed</td></tr>
-                    <tr><td data-label="Pattern">Evaluator loop</td><td data-label="Cost profile">2x+ per output</td><td data-label="Latency">Medium to high</td><td data-label="Debuggability">Medium (critique trail)</td><td data-label="Reach for it when">Quality is checkable against explicit criteria</td></tr>
-                    <tr><td data-label="Pattern">Orchestrator-workers (Multi-agent)</td><td data-label="Cost profile">High (tokens multiply)</td><td data-label="Latency">Medium (parallelizable)</td><td data-label="Debuggability">Low (multiple transcripts)</td><td data-label="Reach for it when">Independent, read-heavy subtasks requiring isolated context</td></tr>
-                    <tr><td data-label="Pattern">MCP tool layer</td><td data-label="Cost profile">Neutral (infrastructure)</td><td data-label="Latency">Adds per-hop overhead</td><td data-label="Debuggability">Medium (central logs)</td><td data-label="Reach for it when">Tools must be shared across multiple agents or teams</td></tr>
+                    <tr><td data-label="Pattern">Pipeline (fixed workflow)</td><td data-label="Cost">Lowest</td><td data-label="Use when">Steps are known in advance</td></tr>
+                    <tr><td data-label="Pattern">Single agent + tools</td><td data-label="Cost">Low</td><td data-label="Use when">One domain, few tools</td></tr>
+                    <tr><td data-label="Pattern">Evaluator loop</td><td data-label="Cost">2x+ per output</td><td data-label="Use when">Quality has clear criteria</td></tr>
+                    <tr><td data-label="Pattern">Orchestrator-workers (multi-agent)</td><td data-label="Cost">High</td><td data-label="Use when">Independent, read-heavy subtasks</td></tr>
+                    <tr><td data-label="Pattern">MCP tool layer</td><td data-label="Cost">Neutral</td><td data-label="Use when">Tools are shared across teams</td></tr>
                 </tbody>
             </table>
         </div>
@@ -816,25 +833,30 @@
 
         <p>If an agent is needed, let it propose while a separate, authorized service acts. Set these limits first:</p>
 
-        <ul class="cards two" role="list">
-            <li><i class="fas fa-key" aria-hidden="true"></i><strong>Access:</strong> approved tools only, with the fewest permissions possible.</li>
-            <li><i class="fas fa-user-check" aria-hidden="true"></i><strong>Approval:</strong> a person approves before any serious or irreversible action.</li>
-            <li><i class="fas fa-gauge-high" aria-hidden="true"></i><strong>Limits:</strong> caps on steps, tool calls, time and spend.</li>
-            <li><i class="fas fa-receipt" aria-hidden="true"></i><strong>Proof:</strong> confirm each action worked, and keep an audit trail.</li>
-            <li><i class="fas fa-rotate-right" aria-hidden="true"></i><strong>Recovery:</strong> check what already happened before retrying.</li>
-            <li><i class="fas fa-bell" aria-hidden="true"></i><strong>Escalation:</strong> a named person, channel and response time.</li>
+        <ul class="checks" role="list">
+            <li><i class="fas fa-key" aria-hidden="true"></i><span><strong>Access:</strong> approved tools only, least permission</span></li>
+            <li><i class="fas fa-user-check" aria-hidden="true"></i><span><strong>Approval:</strong> a person, before irreversible actions</span></li>
+            <li><i class="fas fa-gauge-high" aria-hidden="true"></i><span><strong>Limits:</strong> caps on steps, calls, time and spend</span></li>
+            <li><i class="fas fa-receipt" aria-hidden="true"></i><span><strong>Proof:</strong> confirm each action, keep an audit trail</span></li>
+            <li><i class="fas fa-rotate-right" aria-hidden="true"></i><span><strong>Recovery:</strong> check what happened before retrying</span></li>
+            <li><i class="fas fa-bell" aria-hidden="true"></i><span><strong>Escalation:</strong> a named person and response time</span></li>
         </ul>
 
         <h2 id="decision-record"><span class="gradient-text">5. Put It on One Page Before Picking a Product</span></h2>
 
         <p>Write the candidate on one page before any vendor demo. The most valuable entries are what you do not know yet.</p>
 
-        <ul class="cards two" role="list">
-            <li><i class="fas fa-bullseye" aria-hidden="true"></i><strong>Outcome:</strong> flag missing documents for intake staff. Open: today&rsquo;s handling time and error rate.</li>
-            <li><i class="fas fa-database" aria-hidden="true"></i><strong>Data and integration:</strong> approved case files and versioned rules. Open: who owns the rules, data region, retention and access.</li>
-            <li><i class="fas fa-shield-halved" aria-hidden="true"></i><strong>Controls:</strong> people review every flag and uncertain case. Open: reviewer capacity and acceptance criteria.</li>
-            <li><i class="fas fa-arrow-right" aria-hidden="true"></i><strong>Next decision:</strong> compare the three reading options to see whether a model is needed.</li>
-        </ul>
+        <div class="table-scroll stack-table sheet">
+            <table aria-label="One-page blueprint for the insurer">
+                <thead><tr><th scope="col">Topic</th><th scope="col">Known</th><th scope="col">Still open</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Topic">Outcome</td><td data-label="Known">Flag missing documents for intake staff</td><td data-label="Still open">Today&rsquo;s handling time and error rate</td></tr>
+                    <tr><td data-label="Topic">Data</td><td data-label="Known">Approved case files, versioned rules</td><td data-label="Still open">Rule owner, region, retention, access</td></tr>
+                    <tr><td data-label="Topic">Controls</td><td data-label="Known">People review every flag and doubt</td><td data-label="Still open">Reviewer capacity, acceptance criteria</td></tr>
+                    <tr><td data-label="Topic">Next step</td><td data-label="Known">Compare three ways to read documents</td><td data-label="Still open">Is a model needed at all?</td></tr>
+                </tbody>
+            </table>
+        </div>
 
         <span class="anchor" id="delivery"></span>
 
@@ -854,6 +876,11 @@
         <span class="anchor" id="cost"></span>
 
         <p>The model price is only part of the bill. Here is a hypothetical comparison on the same 200 insurance cases, with review time at $30 an hour.</p>
+
+        <div class="pair" role="group" aria-label="Cost per accepted case">
+            <div class="box stop"><i class="fas fa-a" aria-hidden="true"></i><div><strong>$3.79</strong>Option A, per accepted case</div></div>
+            <div class="box done"><i class="fas fa-b" aria-hidden="true"></i><div><strong>$2.17</strong>Option B, per accepted case</div></div>
+        </div>
 
         <div class="table-scroll compare">
             <table>
@@ -897,15 +924,15 @@
         </figure>
 
         <div class="table-scroll stack-table">
-            <table>
-                <thead><tr><th scope="col">Gate</th><th scope="col">Evidence required</th><th scope="col">Who confirms it</th></tr></thead>
+            <table aria-label="Six release gates">
+                <thead><tr><th scope="col">Gate</th><th scope="col">Evidence</th><th scope="col">Who confirms</th></tr></thead>
                 <tbody>
-                    <tr><td data-label="Gate">Business scope</td><td data-label="Evidence required">Outcome, current baseline, and agreed boundaries</td><td data-label="Who confirms it">Business owner</td></tr>
-                    <tr><td data-label="Gate">Architecture choice</td><td data-label="Evidence required">Simpler alternatives tested on the same cases</td><td data-label="Who confirms it">Solution architect</td></tr>
-                    <tr><td data-label="Gate">Data and security</td><td data-label="Evidence required">Data ownership, access, region, retention, and permissions</td><td data-label="Who confirms it">Security and data owners</td></tr>
-                    <tr><td data-label="Gate">Integration and operations</td><td data-label="Evidence required">Supported interfaces, failure recovery, and a named support owner</td><td data-label="Who confirms it">Engineering and operations leads</td></tr>
-                    <tr><td data-label="Gate">Evaluation</td><td data-label="Evidence required">Agreed acceptance criteria and measured results against them</td><td data-label="Who confirms it">Business and AI engineering leads</td></tr>
-                    <tr><td data-label="Gate">Commercial viability</td><td data-label="Evidence required">Measured cost per accepted result and sensitivity to volume</td><td data-label="Who confirms it">Commercial or FinOps lead</td></tr>
+                    <tr><td data-label="Gate">Business scope</td><td data-label="Evidence">Outcome, baseline, limits</td><td data-label="Who confirms">Business owner</td></tr>
+                    <tr><td data-label="Gate">Architecture</td><td data-label="Evidence">Simpler options tested</td><td data-label="Who confirms">Solution architect</td></tr>
+                    <tr><td data-label="Gate">Data and security</td><td data-label="Evidence">Access, region, retention</td><td data-label="Who confirms">Security and data owners</td></tr>
+                    <tr><td data-label="Gate">Operations</td><td data-label="Evidence">Recovery and support owner</td><td data-label="Who confirms">Engineering and operations</td></tr>
+                    <tr><td data-label="Gate">Evaluation</td><td data-label="Evidence">Results against criteria</td><td data-label="Who confirms">Business and AI leads</td></tr>
+                    <tr><td data-label="Gate">Commercial</td><td data-label="Evidence">Cost per accepted result</td><td data-label="Who confirms">Commercial or FinOps</td></tr>
                 </tbody>
             </table>
         </div>
@@ -916,9 +943,10 @@
 
         <p>It handled 8 of 10 test cases as expected. One of the two misses involved a sensitive request, so the release gate stayed closed.</p>
 
-        <p>Try it this week: take one AI opportunity, ask the four questions, and give every unknown an owner.</p>
-
-        <p class="rule" id="closing">Do not add an agent because it sounds advanced; add autonomy only when the business workflow demands it and the evidence supports it.</p>
+        <div class="endbox">
+            <p class="rule" id="closing">Do not add an agent because it sounds advanced; add autonomy only when the business workflow demands it and the evidence supports it.</p>
+            <p><strong>Try it this week:</strong> take one AI opportunity, ask the four questions, and give every unknown an owner.</p>
+        </div>
 
         <h2 id="sources"><span class="gradient-text">References and Further Reading</span></h2>
 
@@ -1041,7 +1069,7 @@
                     if (node.nodeType === Node.TEXT_NODE) {
                         const parent = node.parentNode;
                         if (parent && parent.nodeName !== 'SCRIPT' && parent.nodeName !== 'STYLE' && parent.className !== 'eli5-term') {
-                            if (parent.closest && parent.closest('h1, h2, h3, h4, h5, h6, a, pre, code, figure, .lead, .cards, .pair')) {
+                            if (parent.closest && parent.closest('h1, h2, h3, h4, h5, h6, a, pre, code, figure, .lead, .cards, .pair, .checks')) {
                                 return;
                             }
                             const newHTML = node.nodeValue.replace(termsRegex, match => {
