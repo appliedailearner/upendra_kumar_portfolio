@@ -592,6 +592,28 @@
         body .blog-post-content .endbox p { font-size: 1.1875rem !important; line-height: 1.6 !important; margin: 0 0 0.75rem; }
         body .blog-post-content .endbox p.rule { font-weight: 600; color: #f1f5f9 !important; }
         body .blog-post-content .endbox p:last-child { margin: 0; }
+        .plain { --c: #cbd5e1 !important; --f: #1c2942 !important; }
+        .box.stop { border-style: dashed; }
+        .tick { display: block; }
+        body .blog-post-content .tabletitle { font-size: 1.1875rem !important; font-weight: 600; color: #f1f5f9 !important; margin: 2rem 0 0; }
+        .tabletitle + .table-scroll { margin-top: 0.75rem; }
+        .score { max-width: 43rem; margin: 1.5rem 0; }
+        .dots { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 1.0625rem; }
+        .dots span { width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; color: #0f172a; background: #34d399; }
+        .dots .no { background: #f87171; }
+        body .blog-post-content .verdict { font-size: 1.1875rem !important; font-weight: 600; color: #f87171 !important; margin: 0.75rem 0 0; }
+        @media (max-width: 768px) { .dots { gap: 0.2rem; font-size: 0.85rem; } .dots span { width: 1.35rem; height: 1.35rem; } }
+        .stat { display: flex; align-items: center; gap: 1.25rem; max-width: 43rem; margin: 1.5rem 0 2rem; padding: 1.1rem 1.25rem; background: #16223b; border-radius: 12px; }
+        .stat > strong { flex: none; font-size: 2.5rem; line-height: 1; color: #93c5fd !important; }
+        body .blog-post-content .stat p { margin: 0; font-size: 1.0625rem !important; line-height: 1.5 !important; }
+        .pair.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .pair.three .box { flex-direction: column; justify-content: center; text-align: center; }
+        body .blog-post-content .checks.never > li > i { color: #f87171; }
+        .formula { max-width: 43rem; margin: 1.5rem 0; padding: 1rem 1.25rem; border: 1px dashed #60a5fa; border-radius: 10px; text-align: center; font-size: 1.1875rem; line-height: 1.6; color: #cbd5e1; }
+        @media (max-width: 768px) {
+            .stat { flex-direction: column; text-align: center; gap: 0.5rem; }
+            .pair.three { grid-template-columns: minmax(0, 1fr); }
+        }
         /* Smooth scrolling stops short of linked sections when web fonts load mid-scroll */
         html { scroll-behavior: auto; }
         .anchor { display: block; }
@@ -723,7 +745,10 @@
 
         <p class="lead">Your client asks for an AI agent. The right architectural answer is often no.</p>
 
-        <p>Gartner predicts that over 40% of agentic AI projects will be canceled by the end of 2027, due to rising costs and unclear business value.</p>
+        <div class="stat">
+            <strong>40%+</strong>
+            <p>of agentic AI projects will be canceled by the end of 2027, Gartner predicts, due to rising costs and unclear business value.</p>
+        </div>
 
         <div id="executive-impact" class="takeaway">
             <p>Take an illustrative insurer that asks for an agent to spot missing customer documents.</p>
@@ -763,11 +788,12 @@
 
         <figure class="flow">
             <figcaption>Diagram 1: The four-question ladder</figcaption>
+            <p class="key"><span class="sw"><i class="fas fa-gear" aria-hidden="true"></i> Software answer</span><span class="ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> AI answer</span></p>
             <ol role="list">
-                <li><div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div><span class="who">Question 1</span>Can ordinary software meet the requirement?</div></div><div class="branch"><span class="lab">Yes</span><div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div><span class="who">Use</span>Rules and conventional automation.</div></div></div></li>
-                <li><span class="came">No</span><div class="box ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><div><span class="who">Question 2</span>Can one bounded AI call do the AI task?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><div><span class="who">Use</span>One model call, with set input, output and limits.</div></div></div></li>
-                <li><span class="came">No</span><div class="box ai"><i class="fas fa-diagram-project" aria-hidden="true"></i><div><span class="here">&#9733; The insurer stops here</span><span class="who">Question 3</span>Can software define the steps in advance?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-diagram-project" aria-hidden="true"></i><div><span class="who">Use</span>A fixed workflow with AI steps.</div></div></div></li>
-                <li><span class="came">No</span><div class="box ai"><i class="fas fa-robot" aria-hidden="true"></i><div><span class="who">Question 4</span>Must the model plan or choose tools as it goes?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-robot" aria-hidden="true"></i><div><span class="who">Use</span>A single agent with clear limits, tested first.</div></div></div></li>
+                <li><div class="box plain"><i class="fas fa-gear" aria-hidden="true"></i><div><span class="who">Question 1</span>Can ordinary software meet the requirement?</div></div><div class="branch"><span class="lab">Yes</span><div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div><span class="who">Use</span>Rules and conventional automation.</div></div></div></li>
+                <li><span class="came">No</span><div class="box plain"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><div><span class="who">Question 2</span>Can one bounded AI call do the AI task?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><div><span class="who">Use</span>One model call, with set input, output and limits.</div></div></div></li>
+                <li><span class="came">No</span><div class="box plain"><i class="fas fa-diagram-project" aria-hidden="true"></i><div><span class="here">&#9733; The insurer stops here</span><span class="who">Question 3</span>Can software define the steps in advance?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-diagram-project" aria-hidden="true"></i><div><span class="who">Use</span>A fixed workflow with AI steps.</div></div></div></li>
+                <li><span class="came">No</span><div class="box plain"><i class="fas fa-robot" aria-hidden="true"></i><div><span class="who">Question 4</span>Must the model plan or choose tools as it goes?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-robot" aria-hidden="true"></i><div><span class="who">Use</span>A single agent with clear limits, tested first.</div></div></div></li>
                 <li><span class="came">No</span><div class="box stop"><i class="fas fa-rotate-left" aria-hidden="true"></i><div><span class="who">None fit</span>Rethink the workflow or narrow the scope.</div></div></li>
             </ol>
         </figure>
@@ -783,11 +809,13 @@
             <div class="box done"><i class="fas fa-circle-check" aria-hidden="true"></i><div><strong>5 core tools</strong>A handful of generalists, at the end</div></div>
         </div>
 
-        <p>The insurer stops at Question 3. Rules alone cannot read scanned documents, but every step after reading them is known in advance.</p>
+        <p>Rules alone cannot read scanned documents, but every step after reading them is known in advance.</p>
 
         <h2 id="patterns"><span class="gradient-text">3. Production Architecture Patterns and Trade-offs</span></h2>
 
         <p>Once you know how much autonomy you need, pick the structure. These five are common, summarized from <a href="https://www.thefrontendcompany.com/posts/ai-agent-architecture" target="_blank" rel="noopener">The Frontend Company&rsquo;s analysis</a>.</p>
+
+        <p class="tabletitle">Five common patterns</p>
 
         <div class="table-scroll stack-table patterns-table">
             <table aria-label="Five common architecture patterns">
@@ -802,9 +830,18 @@
             </table>
         </div>
 
-        <p>Autonomy costs money. Anthropic&rsquo;s own multi-agent research system uses roughly 15 times more tokens than a standard chat.</p>
+        <div class="stat">
+            <strong>15&times;</strong>
+            <p>more tokens than a standard chat: what Anthropic&rsquo;s own multi-agent research system uses. Autonomy costs money.</p>
+        </div>
 
-        <p>Many enterprise systems mix layers: fixed rules check the input, a tightly limited agent drafts a response, and fixed rules check the draft before it goes out.</p>
+        <p>Many enterprise systems mix layers:</p>
+
+        <div class="pair three" role="group" aria-label="A layered design">
+            <div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div>Fixed rules check the input</div></div>
+            <div class="box ai"><i class="fas fa-robot" aria-hidden="true"></i><div>A limited agent drafts a response</div></div>
+            <div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div>Fixed rules check the draft</div></div>
+        </div>
 
         <h2 id="the-ask"><span class="gradient-text">4. See the Insurer&rsquo;s Solution Work</span></h2>
 
@@ -823,9 +860,21 @@
             </ol>
         </figure>
 
-        <p>It must not contact customers, update the core policy system, or make eligibility or underwriting decisions.</p>
+        <p>Version one must never:</p>
 
-        <p>The main open question is how to read the documents. Compare conventional OCR (text recognition), a specialist document service and an AI model on the same files. Keep the model only if it is needed.</p>
+        <ul class="checks never" role="list">
+            <li><i class="fas fa-ban" aria-hidden="true"></i><span>Contact customers</span></li>
+            <li><i class="fas fa-ban" aria-hidden="true"></i><span>Update the core policy system</span></li>
+            <li><i class="fas fa-ban" aria-hidden="true"></i><span>Make eligibility or underwriting decisions</span></li>
+        </ul>
+
+        <p>The main open question is how to read the documents. Test all three on the same files:</p>
+
+        <div class="pair three" role="group" aria-label="Three ways to read documents">
+            <div class="box plain"><i class="fas fa-font" aria-hidden="true"></i><div>Conventional OCR (text recognition)</div></div>
+            <div class="box plain"><i class="fas fa-file-invoice" aria-hidden="true"></i><div>Specialist document service</div></div>
+            <div class="box ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><div>AI model, only if needed</div></div>
+        </div>
 
         <h3 id="when-agent">When Would It Need an Agent?</h3>
 
@@ -845,6 +894,8 @@
         <h2 id="decision-record"><span class="gradient-text">5. Put It on One Page Before Picking a Product</span></h2>
 
         <p>Write the candidate on one page before any vendor demo. The most valuable entries are what you do not know yet.</p>
+
+        <p class="tabletitle">The insurer&rsquo;s one-page blueprint</p>
 
         <div class="table-scroll stack-table sheet">
             <table aria-label="One-page blueprint for the insurer">
@@ -882,6 +933,8 @@
             <div class="box done"><i class="fas fa-b" aria-hidden="true"></i><div><strong>$2.17</strong>Option B, per accepted case</div></div>
         </div>
 
+        <p class="tabletitle">How the two figures add up</p>
+
         <div class="table-scroll compare">
             <table>
                 <thead><tr><th scope="col">Metric</th><th scope="col">Option A</th><th scope="col">Option B</th></tr></thead>
@@ -899,7 +952,7 @@
 
         <p>Option B costs three times as much to run, yet each accepted case costs about 43% less. People check it faster, and more of its results are accepted.</p>
 
-        <p><strong>Cost per accepted result = total in-scope cost &divide; number of accepted results.</strong></p>
+        <div class="formula"><strong>Cost per accepted result</strong> = total in-scope cost &divide; number of accepted results</div>
 
         <p>These are illustrative figures, not client savings. A full estimate also needs infrastructure, integration, support and rework. Try your own numbers in the <a href="https://fde.upendrakumar.com/resources/calculator/" target="_blank" rel="noopener">cost-per-task calculator</a>.</p>
 
@@ -915,13 +968,14 @@
         <figure class="flow">
             <figcaption>Diagram 3: From request to binding price</figcaption>
             <ol role="list">
-                <li><div class="box sw"><i class="fas fa-compass" aria-hidden="true"></i><div><span class="who">Step 1</span>Choose the simplest pattern.</div></div></li>
-                <li><div class="box sw"><i class="fas fa-file-lines" aria-hidden="true"></i><div><span class="who">Step 2</span>Write the one-page blueprint.</div></div></li>
-                <li><div class="box sw"><i class="fas fa-flask" aria-hidden="true"></i><div><span class="who">Step 3: test it</span>Is it right, can people keep up, do the controls work, does it hold up?</div></div><div class="branch"><span class="lab">No</span><div class="box stop"><i class="fas fa-rotate-left" aria-hidden="true"></i><div><span class="who">Stop</span>Reframe or stop.</div></div></div></li>
-                <li><span class="came">Yes</span><div class="box person"><i class="fas fa-clipboard-check" aria-hidden="true"></i><div><span class="who">Step 4</span>Are all six release gates met?</div></div><div class="branch"><span class="lab">No</span><div class="box person"><i class="fas fa-scale-balanced" aria-hidden="true"></i><div><span class="who">Estimate</span>State the assumptions beside it.</div></div></div></li>
+                <li><div class="box plain"><i class="fas fa-file-lines" aria-hidden="true"></i><div><span class="who">Step 1</span>Choose the pattern and write the blueprint.</div></div></li>
+                <li><div class="box plain"><i class="fas fa-flask" aria-hidden="true"></i><div><span class="who">Step 2: test it</span><span class="tick"><i class="fas fa-check" aria-hidden="true"></i> Right results</span><span class="tick"><i class="fas fa-check" aria-hidden="true"></i> Manageable review</span><span class="tick"><i class="fas fa-check" aria-hidden="true"></i> Controls enforced</span><span class="tick"><i class="fas fa-check" aria-hidden="true"></i> Reliable in use</span></div></div><div class="branch"><span class="lab">No</span><div class="box stop"><i class="fas fa-rotate-left" aria-hidden="true"></i><div><span class="who">Otherwise</span>Reframe or stop.</div></div></div></li>
+                <li><span class="came">Yes</span><div class="box plain"><i class="fas fa-clipboard-check" aria-hidden="true"></i><div><span class="who">Step 3</span>Are all six release gates met?</div></div><div class="branch"><span class="lab">No</span><div class="box stop"><i class="fas fa-scale-balanced" aria-hidden="true"></i><div><span class="who">Estimate only</span>State the assumptions beside it.</div></div></div></li>
                 <li><span class="came">Yes</span><div class="box done"><i class="fas fa-circle-check" aria-hidden="true"></i><div><span class="who">Price</span>Quote a binding price.</div></div></li>
             </ol>
         </figure>
+
+        <p class="tabletitle">The six release gates</p>
 
         <div class="table-scroll stack-table">
             <table aria-label="Six release gates">
@@ -941,11 +995,17 @@
 
         <p>I built a <a href="https://fde.upendrakumar.com/example/" target="_blank" rel="noopener">sample support assistant</a> that runs on invented data with no AI model.</p>
 
+        <div class="score">
+            <div class="dots" role="img" aria-label="8 of 10 test cases passed and 2 missed"><span class="ok"><i class="fas fa-check" aria-hidden="true"></i></span><span class="ok"><i class="fas fa-check" aria-hidden="true"></i></span><span class="ok"><i class="fas fa-check" aria-hidden="true"></i></span><span class="ok"><i class="fas fa-check" aria-hidden="true"></i></span><span class="ok"><i class="fas fa-check" aria-hidden="true"></i></span><span class="ok"><i class="fas fa-check" aria-hidden="true"></i></span><span class="ok"><i class="fas fa-check" aria-hidden="true"></i></span><span class="ok"><i class="fas fa-check" aria-hidden="true"></i></span><span class="no"><i class="fas fa-xmark" aria-hidden="true"></i></span><span class="no"><i class="fas fa-xmark" aria-hidden="true"></i></span></div>
+            <p class="verdict"><i class="fas fa-lock" aria-hidden="true"></i> Release blocked</p>
+        </div>
+
         <p>It handled 8 of 10 test cases as expected. One of the two misses involved a sensitive request, so the release gate stayed closed.</p>
 
         <div class="endbox">
-            <p class="rule" id="closing">Do not add an agent because it sounds advanced; add autonomy only when the business workflow demands it and the evidence supports it.</p>
+            <p class="rule" id="closing">Add autonomy only when the work demands it and tests prove it.</p>
             <p><strong>Try it this week:</strong> take one AI opportunity, ask the four questions, and give every unknown an owner.</p>
+            <p><a href="../assets/downloads/AI_Pattern_Decision_Record.pdf" target="_blank" rel="noopener">Download the blueprint (PDF)</a></p>
         </div>
 
         <h2 id="sources"><span class="gradient-text">References and Further Reading</span></h2>
@@ -1069,7 +1129,7 @@
                     if (node.nodeType === Node.TEXT_NODE) {
                         const parent = node.parentNode;
                         if (parent && parent.nodeName !== 'SCRIPT' && parent.nodeName !== 'STYLE' && parent.className !== 'eli5-term') {
-                            if (parent.closest && parent.closest('h1, h2, h3, h4, h5, h6, a, pre, code, figure, .lead, .cards, .pair, .checks')) {
+                            if (parent.closest && parent.closest('h1, h2, h3, h4, h5, h6, a, pre, code, figure, .lead, .cards, .pair, .checks, .score, .tabletitle, .stat, .formula')) {
                                 return;
                             }
                             const newHTML = node.nodeValue.replace(termsRegex, match => {
