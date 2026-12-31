@@ -9,16 +9,16 @@ Subject: Does this AI project need an agent?
 
 Team,
 
-Let the work decide what an enterprise AI solution looks like, not the platform or the number of agents in it.
+Your client asks for an AI agent. The right answer may be no.
 
-**Why it matters:** Unnecessary autonomy adds cost, security exposure and operational complexity. Too little capability can leave the problem unsolved.
+**Why it matters:** A price built on untested assumptions is a guess, and the pricier model can turn out to be the cheaper choice.
 
-In my latest post, I break down:
-*   **The Choice:** Four questions that separate rules, a single model call, a fixed AI workflow and an agent.
-*   **The Example:** An insurer asks for an agent. Version one, as scoped, doesn't need one.
-*   **The Blueprint:** Four sections on one page, with the unknowns left visible.
+In my latest post, I follow one illustrative insurer through:
+*   **The Choice:** Five questions that lead to the simplest approach worth testing.
+*   **The Blueprint:** Four sections on one page, with the open questions marked.
+*   **The Cost:** A hypothetical test where the option that costs more to run is about 43% cheaper per accepted case.
 
-There is a blank copy of the page to download, plus the completed insurer example.
+There is a blank blueprint to download, plus the completed insurer example.
 
 👉 [Read the full article here](https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html)
 

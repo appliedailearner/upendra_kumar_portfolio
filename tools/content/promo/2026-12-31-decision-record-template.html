@@ -22,32 +22,35 @@ footer { margin-top: 3mm; color: #475569; font-size: 8pt; }
 <h1>One-Page AI Solution Blueprint</h1>
 <p class="sub">A proposal, not an approved design. If something is unknown, write &ldquo;open&rdquo; and name an owner.</p>
 <div class="top"><div class="box"><b>Opportunity</b></div><div class="box"><b>Owner</b></div><div class="box"><b>Date and version</b></div></div>
-<h2>1. Business and workflow</h2>
-<div class="section"><div class="box"><b>Outcome, users and baseline</b><span>What should improve, for whom, and what is measured today?</span></div><div class="box"><b>Pattern and alternatives</b><span>Execution model, supporting patterns, and simpler options to compare</span></div></div>
+<h2>1. Business outcome and workflow</h2>
+<div class="section"><div class="box"><b>Outcome, users and baseline</b><span>What should improve, for whom, and what is measured today?</span></div><div class="box"><b>Pattern and alternatives</b><span>Simplest viable approach, supporting patterns, and simpler options to compare</span></div></div>
 <h2>2. Data, runtime and integration</h2>
-<div class="section"><div class="box"><b>Data and access</b><span>Sources, owners, access, region, retention and output audience</span></div><div class="box"><b>Runtime and permitted actions</b><span>Delivery route, who runs it, state, integrations, and what it must not do</span></div></div>
+<div class="section"><div class="box"><b>Data and access</b><span>Sources, owners, access, region, retention and output audience</span></div><div class="box"><b>Runtime and permitted actions</b><span>Who uses it, who runs it, integrations, and what it must not do</span></div></div>
 <h2>3. Controls and evaluation</h2>
-<div class="section"><div class="box"><b>Human review</b><span>Reviewer, trigger, criteria, fallback and record</span></div><div class="box"><b>Measures and acceptance criteria</b><span>Quality, latency, security, recovery, and cost per accepted result</span></div></div>
-<h2>4. Risks and next decision</h2>
+<div class="section"><div class="box"><b>Human review</b><span>Reviewer, trigger, criteria, fallback and record</span></div><div class="box"><b>Measures and acceptance criteria</b><span>Missed items, false flags, review time, security, recovery, and cost per accepted result</span></div></div>
+<h2>4. Risks, assumptions and next decision</h2>
 <table><tr><th scope="col">Material unknown</th><th scope="col">Owner</th><th scope="col">Evidence required</th><th scope="col">Decision it could change</th></tr>
 <tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>
-<footer>Cost per accepted result = total in-scope cost &divide; results that pass the agreed acceptance criteria. &middot; Upendra Kumar, portfolio.upendrakumar.com</footer>
+<footer>Cost per accepted result = total in-scope cost &divide; number of accepted results. &middot; Upendra Kumar, portfolio.upendrakumar.com</footer>
 </section>
 <section class="page">
 <h1>Completed Example: Insurer Document Intake, V1</h1>
 <p class="sub">Illustrative only. Not client evidence and not an approved design.</p>
-<div class="top"><div class="box"><b>Opportunity</b>Flag missing documents in customer packs</div><div class="box"><b>Owner</b>Intake owner (to be named)</div><div class="box"><b>Date and version</b>31 December 2026, draft 1</div></div>
-<h2>1. Business and workflow</h2>
-<div class="section"><div class="box"><b>Outcome, users and baseline</b>Identify missing documents from scanned packs and present the findings to intake staff. Current handling time and error baseline: open.</div><div class="box"><b>Pattern and alternatives</b>Deterministic AI workflow, supported by document extraction, human review and enterprise integration. Compare rules-only, specialist extraction and model-based approaches.</div></div>
+<div class="top"><div class="box"><b>Opportunity</b>Flag missing documents in customer packs</div><div class="box"><b>Owner</b>Intake owner (to be named)</div><div class="box"><b>Date and version</b>December 31, 2026 (draft)</div></div>
+<h2>1. Business outcome and workflow</h2>
+<div class="section"><div class="box"><b>Outcome, users and baseline</b>Identify missing documents from scanned packs and present the findings to intake staff. Current handling time and error rate: open.</div><div class="box"><b>Pattern and alternatives</b>Fixed workflow with AI steps (deterministic AI workflow), combining structured extraction, human review and enterprise integration. Compare with rules-only and specialist extraction.</div></div>
 <h2>2. Data, runtime and integration</h2>
-<div class="section"><div class="box"><b>Data and access</b>Approved case files and versioned document rules. Open: source ownership, access, region, retention and output audience.</div><div class="box"><b>Runtime and permitted actions</b>Prefer the existing intake application with application-managed orchestration, subject to validation. No writes to the core policy system, no automated customer contact and no eligibility decisions.</div></div>
+<div class="section"><div class="box"><b>Data and access</b>Approved case files and versioned document rules. Open: rule ownership and freshness, data region, retention and access.</div><div class="box"><b>Runtime and permitted actions</b>Test inside the existing intake application first. No core policy-system updates, no automated customer contact, and no eligibility or underwriting decisions. Open: who runs it.</div></div>
 <h2>3. Controls and evaluation</h2>
-<div class="section"><div class="box"><b>Human review</b>Intake staff confirm every proposed flag and resolve uncertain cases. A missed approval holds or escalates the case. Unflagged cases are sampled. Record the decision, reason, reviewer and version.</div><div class="box"><b>Measures and acceptance criteria</b>Extraction accuracy, precision, recall, latency, security, recovery and cost per accepted case. Thresholds: open, to be agreed with the business.</div></div>
-<h2>4. Risks and next decision</h2>
+<div class="section"><div class="box"><b>Human review</b>Intake staff review every flag and uncertain case, plus a sample of unflagged cases. A missed review holds or escalates the case. Record the decision, reason, reviewer and rule version.</div><div class="box"><b>Measures and acceptance criteria</b>Missed documents, false flags, review time, access controls, recovery, speed and cost per accepted case. Acceptance criteria: open. Hypothetical cost test: Option A $3.79, Option B $2.17 per accepted case.</div></div>
+<h2>4. Risks, assumptions and next decision</h2>
 <table><tr><th scope="col">Material unknown</th><th scope="col">Owner</th><th scope="col">Evidence required</th><th scope="col">Decision it could change</th></tr>
-<tr><td>Handling time and error baseline</td><td>Intake owner</td><td>Measured sample of authorized, representative cases</td><td>Whether the project is worth funding</td></tr>
-<tr><td>Region, retention and access</td><td>Security and data owners</td><td>Confirmed handling requirements and service coverage</td><td>Which services and runtime remain eligible</td></tr>
-<tr><td>Whether a model is needed</td><td>Engineering</td><td>Same-case comparison of the alternatives</td><td>Drop the model if simpler methods reliably meet the criteria</td></tr></table>
+<tr><td>Current handling time and error rate</td><td>Intake owner</td><td>Measured sample of authorized, representative cases</td><td>Whether the project is worth funding</td></tr>
+<tr><td>Ownership and freshness of the document rules</td><td>Intake owner</td><td>Named rule owner and a review date</td><td>Whether rules can check automatically</td></tr>
+<tr><td>Data region, retention and access</td><td>Security and data owners</td><td>Confirmed requirements and service coverage</td><td>Which services stay eligible</td></tr>
+<tr><td>Runtime ownership and permitted integrations</td><td>Engineering and operations leads</td><td>Supported interfaces, recovery test and support owner</td><td>Where it runs, and who supports it</td></tr>
+<tr><td>Reviewer capacity and acceptance criteria</td><td>Business and AI engineering leads</td><td>Timed reviews and agreed criteria</td><td>Whether the workflow is viable at volume</td></tr>
+<tr><td>Whether a model is needed</td><td>Engineering</td><td>Same-case comparison of OCR, specialist extraction and a model</td><td>Drop the model if a simpler method is good enough</td></tr></table>
 <footer>Method: portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html</footer>
 </section>
 </body></html>

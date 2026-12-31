@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Choose between automation, RAG, AI workflows and agents before committing to a design. With an insurer example and a one-page blueprint template.">
+        content="Choose the simplest AI architecture that works, test it, and only then price it. With an insurer example and a one-page blueprint template.">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html">
     <meta property="og:title" content="Enterprise AI Architecture Patterns: From Business Workflow to Solution Blueprint">
     <meta property="og:description"
-        content="Choose between automation, RAG, AI workflows and agents before committing to a design. With an insurer example and a one-page blueprint template.">
+        content="Choose the simplest AI architecture that works, test it, and only then price it. With an insurer example and a one-page blueprint template.">
     <meta property="og:image" content="https://portfolio.upendrakumar.com/images/blog/2026-12-31-ai-architecture-patterns-og.webp">
     <meta property="og:site_name" content="Upendra Kumar | Cloud Strategy & Architecture">
     <meta property="article:author" content="Upendra Kumar">
@@ -22,7 +22,7 @@
     <meta property="twitter:url" content="https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html">
     <meta property="twitter:title" content="Enterprise AI Architecture Patterns: From Business Workflow to Solution Blueprint">
     <meta property="twitter:description"
-        content="Choose between automation, RAG, AI workflows and agents before committing to a design. With an insurer example and a one-page blueprint template.">
+        content="Choose the simplest AI architecture that works, test it, and only then price it. With an insurer example and a one-page blueprint template.">
     <meta property="twitter:image" content="https://portfolio.upendrakumar.com/images/blog/2026-12-31-ai-architecture-patterns-og.webp">
 
     <title>Enterprise AI Architecture Patterns: From Business Workflow to Solution Blueprint | Upendra Kumar</title>
@@ -59,7 +59,7 @@
       },
       "datePublished": "2026-12-31",
       "dateModified": "2026-12-31",
-      "description": "Choose between automation, RAG, AI workflows and agents before committing to a design. With an insurer example and a one-page blueprint template.",
+      "description": "Choose the simplest AI architecture that works, test it, and only then price it. With an insurer example and a one-page blueprint template.",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html"
@@ -527,7 +527,7 @@
         body .blog-post-content h2, body .blog-post-content h2 span, body .blog-post-content h4, body .blog-post-content th { font-family: 'Inter', sans-serif !important; font-weight: 600 !important; letter-spacing: 0 !important; }
         body .blog-post-content h2 { font-size: 1.6rem !important; line-height: 1.35 !important; }
         body .blog-post-content > p.lead { font-size: 1.1875rem !important; font-weight: 600 !important; line-height: 1.6 !important; color: #f1f5f9 !important; border-left: 0 !important; padding-left: 0 !important; margin-bottom: 1.25rem !important; }
-        body .blog-post-content p, body .blog-post-content td { text-wrap: pretty; }
+        body .blog-post-content p, body .blog-post-content li, body .blog-post-content td { text-wrap: pretty; }
         body .blog-post-content #executive-impact { color: #93c5fd !important; text-align: left; }
         body .blog-post-content > p.rule { font-family: 'Inter', sans-serif !important; font-size: 1.1875rem !important; font-weight: 600 !important; line-height: 1.7 !important; text-align: left !important; }
         body h1 { font-size: 2.5rem !important; }
@@ -550,7 +550,6 @@
         .tree .lab, .tree .down { color: #93c5fd; font-weight: 600; }
         .tree .down { grid-column: 1; text-align: center; padding: 0.3rem 0; }
         .tree figcaption { margin-top: 1rem; }
-        .tree.candidate .node { border-style: dashed; }
         /* Smooth scrolling stops short of linked sections when web fonts load mid-scroll */
         html { scroll-behavior: auto; }
         .anchor { display: block; }
@@ -563,7 +562,10 @@
         body .blog-post-content .path p { font-size: 1.1875rem !important; line-height: 1.6 !important; margin: 0 0 0.35rem !important; color: #cbd5e1; }
         .blog-post-content .path li.end { padding-bottom: 0; }
         .path .end::before { content: ""; position: absolute; left: 0.6875rem; top: 0.6rem; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: #93c5fd; }
-        .takeaway { max-width: 43rem; margin-bottom: 3rem; }
+        .blog-post-content .path li:last-child:not(.end) { padding-bottom: 0; }
+        .blog-post-content .path li:last-child:not(.end)::before { display: none; }
+        @media (max-width: 768px) { .compare table { min-width: 0 !important; } body .blog-post-content .compare :is(th, td) { padding: 0.75rem 0.5rem !important; } }
+        .takeaway { max-width: 43rem; }
         body .blog-post-content .takeaway p { font-size: 1.1875rem !important; line-height: 1.6 !important; margin-bottom: 1.25rem !important; }
         .record ul { margin: 0; padding-left: 1.1rem; }
         body .blog-post-content .record li { font-size: 1.0625rem !important; line-height: 1.6 !important; margin: 0 0 0.35rem; }
@@ -645,12 +647,12 @@
             <h1 style="font-family: 'Outfit', sans-serif; font-size: 3rem; line-height: 1.2; margin-bottom: 1.5rem; background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
                 Enterprise AI Architecture Patterns: From Business Workflow to Solution Blueprint
             </h1>
-            <p style="font-size: 1.1875rem; line-height: 1.6; color: #cbd5e1; max-width: 43rem; margin: 0 0 1.5rem;">Choose between automation, RAG, AI workflows and agents before committing to a design.</p>
+            <p style="font-size: 1.1875rem; line-height: 1.6; color: #cbd5e1; max-width: 43rem; margin: 0 0 1.5rem;">Choose the simplest AI architecture that works, test it, and only then price it.</p>
 
             <div class="blog-post-meta">
                 <div><i class="fas fa-user"></i> Upendra Kumar</div>
                 <div><i class="fas fa-calendar"></i> December 31, 2026</div>
-                <div><i class="fas fa-clock"></i> 9 min read</div>
+                <div><i class="fas fa-clock"></i> 7 min read</div>
             </div>
 
             <div class="blog-post-tags">
@@ -668,30 +670,35 @@
             <h4><i class="fas fa-list-ul" aria-hidden="true"></i> Contents</h4>
             <ul class="toc-list">
                 <li><a href="#three-steps" class="toc-link">Request to Price</a></li>
-                <li><a href="#ladder" class="toc-link">First Yes</a></li>
-                <li><a href="#the-ask" class="toc-link">Insurer Example</a></li>
-                <li><a href="#decision-record" class="toc-link">Blueprint</a></li>
-                <li><a href="#validate" class="toc-link">Quality, Control and Cost</a></li>
-                <li><a href="#evidence" class="toc-link">Evidence Gates</a></li>
+                <li><a href="#ladder" class="toc-link">Simplest Approach</a></li>
+                <li><a href="#the-ask" class="toc-link">Insurer&rsquo;s Solution</a></li>
+                <li><a href="#decision-record" class="toc-link">One-Page Blueprint</a></li>
+                <li><a href="#validate" class="toc-link">Cost and Quality</a></li>
+                <li><a href="#evidence" class="toc-link">Proof Before Price</a></li>
             </ul>
         </div>
 
         <p class="lead">Your client asks for an AI agent. The right answer may be no.</p>
 
         <div id="executive-impact" class="takeaway">
-            <p>Take an insurer that wants an agent to spot missing customer documents. A fixed workflow can do that job: AI reads the documents, approved rules flag what&rsquo;s missing, and a person reviews every flag.</p>
-            <p>An agent would add cost and security risk without solving more of the problem. So choose the simplest pattern that does the job, sketch it on one page, and test it before you commit to a design or a price.</p>
+            <p>Take an illustrative insurer that wants an agent to spot missing customer documents. A fixed workflow may be enough: AI reads the documents, approved rules flag what&rsquo;s missing, and a person reviews every flag.</p>
         </div>
+
+        <ul>
+            <li><strong>You may not need an agent.</strong> Start with the simplest design that could work.</li>
+            <li><strong>Test before you commit.</strong> A price built on untested assumptions is a guess.</li>
+            <li><strong>The pricier model can be the cheaper choice.</strong> In my illustrative figures, each accepted case costs $2.17 instead of $3.79.</li>
+        </ul>
 
         <h2 id="three-steps"><span class="gradient-text">1. Don&rsquo;t Jump From Request to Price</span></h2>
 
-        <p>When a client asks for an agent, it&rsquo;s tempting to go straight to products and price. Make three decisions first.</p>
+        <p>It&rsquo;s tempting to go straight to products and price. Make three decisions first.</p>
 
         <ol class="path" role="list">
             <li>
                 <span class="num">1</span>
                 <p><strong>Choose the pattern</strong></p>
-                <p>The insurer needs a fixed workflow with AI steps. Skip this decision, and you may price an agent nobody needed.</p>
+                <p>For the insurer, that&rsquo;s a fixed workflow with AI steps. Skip this, and you may price an agent nobody needed.</p>
             </li>
             <li>
                 <span class="num">2</span>
@@ -701,271 +708,244 @@
             <li>
                 <span class="num">3</span>
                 <p><strong>Test, then design</strong></p>
-                <p>Find out how many missing documents it fails to catch, and how much time reviewers spend. Those results shape the technical design. Without them, you&rsquo;re pricing guesses.</p>
+                <p>Find out how many missing documents it fails to catch, and how much time reviewers spend. Those results shape the technical design.</p>
             </li>
-            <li class="end"><p><strong>Now you can price it.</strong> You know what you&rsquo;re building, what it won&rsquo;t do and how well it works.</p></li>
+            <li class="end"><p><strong>Now you can price it.</strong> You know what it does, what it won&rsquo;t do and how well it works.</p></li>
         </ol>
 
-        <p><strong>It&rsquo;s cheaper to change a page than a system.</strong> Treat the blueprint as a proposal, and let testing prove it wrong early.</p>
+        <p><strong>It&rsquo;s cheaper to change a page than a system.</strong> A blueprint is a proposal. It becomes a technical design only when tests support it, and new evidence can send you back to step 1.</p>
 
-        <h2 id="ladder"><span class="gradient-text">2. Stop at the First Yes</span></h2>
+        <h2 id="ladder"><span class="gradient-text">2. Choose the Simplest Viable Approach</span></h2>
 
-        <p>Ask these questions in order. The first yes is your answer.</p>
+        <p>Ask these questions in order and stop at the first yes. That&rsquo;s your candidate to test, not your final decision.</p>
 
         <ol class="path" role="list">
             <li>
                 <span class="num">1</span>
                 <p><strong>Can fixed rules do the job?</strong></p>
-                <p>Use ordinary automation. You don&rsquo;t need AI.</p>
+                <p>Use ordinary automation, not AI.</p>
             </li>
             <li>
                 <span class="num">2</span>
-                <p><strong>Can one AI call do it?</strong></p>
+                <p><strong>Can one AI call do it on its own?</strong></p>
                 <p>Use a single model call.</p>
             </li>
             <li>
                 <span class="num">3</span>
-                <p><strong>Can you map every step in advance?</strong></p>
+                <p><strong>Can you map every step and branch in advance?</strong></p>
                 <p>Build a fixed workflow with AI steps, also called a deterministic AI workflow.</p>
             </li>
             <li>
                 <span class="num">4</span>
                 <p><strong>Must the system choose its own next step?</strong></p>
-                <p>Test one agent with clear limits. Add more only if testing shows they do better.</p>
+                <p>Test one agent with clear limits, then ask question 5.</p>
             </li>
-            <li class="end"><p><strong>No yes at all?</strong> Narrow the scope.</p></li>
+            <li>
+                <span class="num">5</span>
+                <p><strong>Do several specialized agents beat one?</strong></p>
+                <p>Add them only if the gain is worth the extra cost and coordination.</p>
+            </li>
+            <li class="end"><p><strong>Nothing fits?</strong> Rethink the workflow or narrow the scope.</p></li>
         </ol>
 
         <p><strong>The insurer stops at question 3.</strong> Rules alone can&rsquo;t read the documents, and one AI call can&rsquo;t also run the checks and get a person&rsquo;s review. But every step is known in advance.</p>
 
         <p>That&rsquo;s the real test: <strong>an agent chooses its own next step.</strong> Using tools, running on a schedule or asking for approval doesn&rsquo;t make a workflow an agent.</p>
 
-        <p>This is my adaptation of Microsoft&rsquo;s advice to &ldquo;use the lowest level of complexity that reliably meets your requirements&rdquo; (<a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center</a>).</p>
+        <p>The principle is Microsoft&rsquo;s: &ldquo;use the lowest level of complexity that reliably meets your requirements&rdquo; (<a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center</a>). The five questions are my interpretation, not an official Microsoft framework.</p>
 
-        <h3>Nine pattern families to consider</h3>
+        <h3 id="patterns">What the insurer combines</h3>
 
-        <p>Execution complexity is only one dimension. These patterns describe different aspects of the solution, and you can combine them.</p>
+        <p>The five questions set how much freedom the system gets. Patterns describe the work it does. The insurer combines three:</p>
 
-        <div class="table-scroll stack-table">
-            <table>
-                <thead><tr><th scope="col">Pattern</th><th scope="col">Use when</th><th scope="col">Validate first</th></tr></thead>
-                <tbody>
-                    <tr><td data-label="Pattern"><strong>Retrieval-grounded generation (RAG)</strong></td><td data-label="Use when">Answers must use approved sources</td><td data-label="Validate first">Source freshness, access and grounding</td></tr>
-                    <tr><td data-label="Pattern"><strong>Structured extraction and transformation</strong></td><td data-label="Use when">Documents or inputs must become structured fields</td><td data-label="Validate first">Accuracy and missing-field handling</td></tr>
-                    <tr><td data-label="Pattern"><strong>Ranking and reranking</strong></td><td data-label="Use when">Relevant retrieved evidence needs prioritizing</td><td data-label="Validate first">Retrieval quality and access boundaries</td></tr>
-                    <tr><td data-label="Pattern"><strong>Agentic orchestration</strong></td><td data-label="Use when">Tools or steps must be selected dynamically</td><td data-label="Validate first">Whether fixed orchestration is sufficient</td></tr>
-                    <tr><td data-label="Pattern"><strong>Human review</strong></td><td data-label="Use when">Sensitive output or action needs oversight</td><td data-label="Validate first">Reviewer, trigger, criteria and fallback</td></tr>
-                    <tr><td data-label="Pattern"><strong>Multimodal</strong></td><td data-label="Use when">Images, scans or screenshots need analysis</td><td data-label="Validate first">Ambiguous inputs and interpretation errors</td></tr>
-                    <tr><td data-label="Pattern"><strong>Voice and real-time</strong></td><td data-label="Use when">Spoken or hands-free interaction is essential</td><td data-label="Validate first">Latency, consent, accessibility and speech errors</td></tr>
-                    <tr><td data-label="Pattern"><strong>Enterprise integration</strong></td><td data-label="Use when">Business systems must be read or updated</td><td data-label="Validate first">Identity, permissions and recovery</td></tr>
-                    <tr><td data-label="Pattern"><strong>Hybrid</strong></td><td data-label="Use when">Several patterns support one outcome</td><td data-label="Validate first">Primary pattern, and the reason for each supporting pattern</td></tr>
-                </tbody>
-            </table>
-        </div>
+        <ul>
+            <li><strong>Structured extraction and transformation</strong> turns documents into fields that rules can check. Test accuracy and missing fields.</li>
+            <li><strong>Human review</strong> puts a person in charge of every flag. Define the reviewer, the trigger and the fallback.</li>
+            <li><strong>Enterprise integration</strong> connects the workflow to the intake application. Check identity, permissions and recovery.</li>
+        </ul>
 
-        <p>RAG, multimodality and human approval are not levels of autonomy. For RAG, retrieve only permitted candidates, rank the relevant evidence and generate from it. Reranking doesn&rsquo;t correct broken access controls or guarantee factual answers.</p>
+        <p>Add the other six only when the work needs them:</p>
 
-        <h2 id="the-ask"><span class="gradient-text">3. Worked Example: An Insurer Asks for an Agent</span></h2>
+        <ul>
+            <li><strong>Retrieval-grounded generation (RAG):</strong> when answers must come from approved sources. Check freshness and access.</li>
+            <li><strong>Ranking and reranking:</strong> when search returns the right material in the wrong order. It can&rsquo;t fix broken access controls or guarantee facts.</li>
+            <li><strong>Agentic orchestration:</strong> when the next step can&rsquo;t be known in advance. Rule out a fixed workflow first.</li>
+            <li><strong>Multimodal processing:</strong> when images or layouts carry meaning. It could help the insurer read scans, but isn&rsquo;t required. Test unclear images.</li>
+            <li><strong>Voice and real-time interaction:</strong> when people must speak or work hands-free. Check delay, consent, accessibility and speech errors.</li>
+            <li><strong>Hybrid architecture:</strong> when several patterns serve one outcome, as here. Justify each addition.</li>
+        </ul>
 
-        <p><strong>Scope:</strong> Identify missing documents from scanned customer packs and present the findings to intake staff. Version one does not contact customers, update policy records or decide eligibility.</p>
+        <p>RAG, human review and multimodal processing aren&rsquo;t levels of autonomy. A system can use all three without an agent.</p>
 
-        <h3>V1: A deterministic workflow</h3>
+        <h2 id="the-ask"><span class="gradient-text">3. See the Insurer&rsquo;s Solution Work</span></h2>
+
+        <p>Every path in version one is set in advance, including what happens when a scan can&rsquo;t be read.</p>
 
         <figure class="tree">
             <p class="tree-title">Version one: proposed workflow</p>
             <ol>
-                <li><div class="node ">Authorized document pack</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node ">Classify and extract fields</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node q">Is the input usable?</div><div class="side"><span class="lab">No <span aria-hidden="true">&rarr;</span></span> <span class="out">Exception queue, then straight to human review</span></div><div class="down">Yes <span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node ">Check against approved document rules</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node ">Proposed missing-document flags</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node person">Human confirms or corrects</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
+                <li><div class="node">Authorized documents</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
+                <li><div class="node">Read the documents and extract fields</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
+                <li><div class="node q">Is the input clear and usable?</div><div class="side"><span class="lab">No <span aria-hidden="true">&rarr;</span></span> <span class="out">Exception queue, then straight to human review</span></div><div class="down">Yes <span aria-hidden="true">&darr;</span></div></li>
+                <li><div class="node">Rules check for missing documents</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
+                <li><div class="node person">A person reviews flags and exceptions</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
                 <li><div class="node end">Reviewed intake result</div></li>
             </ol>
-            <figcaption class="caption">Staff confirm or correct every proposed flag and every exception. A sample of unflagged cases is checked separately.</figcaption>
         </figure>
 
-        <p><strong>Primary execution model:</strong> Deterministic AI workflow.</p>
+        <p><strong>What it must not do:</strong> contact customers, update the core policy system, or make eligibility or underwriting decisions.</p>
 
-        <p><strong>Supporting patterns:</strong> Document extraction, human review and enterprise integration.</p>
+        <p><strong>What people do:</strong> review every flag and uncertain case. They also check a sample of unflagged cases, because a missed document raises no flag.</p>
 
-        <p>Rules do the document comparison. Recognition may use conventional OCR, specialized document processing or a model. Test those alternatives on the same authorized documents before selecting one.</p>
+        <p><strong>What&rsquo;s still open:</strong> how to read the documents. Compare conventional text recognition (OCR), a specialist document service and an AI model on the same authorized files. If the simpler option is good enough, drop the model.</p>
 
-        <h3 id="when-agent">V2: An agent only where justified</h3>
+        <h3 id="when-agent">When would it need an agent?</h3>
 
-        <p>A later version may have to choose its investigation steps dynamically across systems. If so, test a bounded agent against fixed orchestration.</p>
+        <p>Perhaps when a later version must investigate across several systems, and each finding decides where to look next. Even then, test it against a fixed workflow on the same cases.</p>
 
-        <figure class="tree candidate">
-            <p class="tree-title">Version two: hypothetical candidate, not approved</p>
-            <ol>
-                <li><div class="node ">Approved case and goal</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node ">Bounded agent</div><div class="side"><span class="lab">Calls and returns <span aria-hidden="true">&harr;</span></span> <span class="out">Permitted read-only tools</span></div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node ">Proposed action</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node q">Have policy checks and any required approval passed?</div><div class="side"><span class="lab">No <span aria-hidden="true">&rarr;</span></span> <span class="out">Block or escalate</span></div><div class="down">Yes <span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node ">Authorized integration executes</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node end">Verify the result and audit</div></li>
-            </ol>
-            <figcaption class="caption">The agent investigates and proposes. A separate, authorized integration acts, and only after the checks pass.</figcaption>
-        </figure>
+        <p>If the agent wins, let it propose while a separate, authorized service acts. Enforce six limits outside the model:</p>
 
-        <p>Enforce permissions, time and iteration limits, approval and recovery outside the model&rsquo;s discretion. Before retrying an interrupted action, confirm whether it already completed.</p>
+        <ul>
+            <li><strong>Access:</strong> approved tools only, with the fewest permissions needed.</li>
+            <li><strong>Approval:</strong> policy checks and approvals pass before any action.</li>
+            <li><strong>Limits:</strong> a cap on time and steps.</li>
+            <li><strong>Proof:</strong> each action is confirmed as completed.</li>
+            <li><strong>Recovery:</strong> check what already happened before a retry, so nothing runs twice.</li>
+            <li><strong>Escalation:</strong> a person takes over when it can&rsquo;t continue safely.</li>
+        </ul>
 
-        <h2 id="decision-record"><span class="gradient-text">4. Turn the Decision Into a One-Page Blueprint</span></h2>
+        <h2 id="decision-record"><span class="gradient-text">4. Put It on One Page</span></h2>
 
-        <p>This is the insurer&rsquo;s proposed version one. The unknowns stay visible.</p>
+        <p><strong>The most useful part is what you don&rsquo;t know yet.</strong> This is the insurer&rsquo;s draft, with the open questions marked. They come before any product choice.</p>
 
         <dl class="record">
-            <div><dt>Business and workflow</dt><dd><ul><li>Flag missing documents for intake staff.</li><li>Compare rules-only, specialist extraction and model-based approaches.</li><li>Current handling time and error baseline are unknown.</li></ul></dd></div>
-            <div><dt>Data, runtime and integration</dt><dd><ul><li>Approved case files and versioned document rules.</li><li>Prefer the existing intake application with application-managed orchestration, subject to validation.</li><li>Confirm source ownership, access, region, retention, state, output audience and permitted actions.</li><li>No writes to the core policy system and no automated customer contact.</li></ul></dd></div>
-            <div><dt>Controls and evaluation</dt><dd><ul><li>Staff confirm flags and resolve uncertain cases.</li><li>Test for missed flags using reference cases and quality sampling.</li><li>Measure extraction, precision, recall, latency, security, recovery and cost per accepted case.</li></ul></dd></div>
-            <div><dt>Risks and next decision</dt><dd><ul><li>Intake owner provides authorized representative cases.</li><li>Security and data owners validate handling.</li><li>Engineering tests the alternatives.</li><li>Drop the model if simpler methods reliably meet the agreed criteria.</li></ul></dd></div>
+            <div><dt>Business outcome and workflow</dt><dd><ul><li>Flag missing documents for intake staff.</li><li>Fixed workflow with AI steps, compared with rules-only.</li><li><strong>Open:</strong> today&rsquo;s handling time and error rate.</li></ul></dd></div>
+            <div><dt>Data, runtime and integration</dt><dd><ul><li>Approved case files, checked against versioned document rules.</li><li>No core policy-system updates or automated customer contact.</li><li><strong>Open:</strong> who owns the rules and keeps them current.</li><li><strong>Open:</strong> data region, retention and access.</li><li><strong>Open:</strong> who runs it, and which systems it may read or write.</li></ul></dd></div>
+            <div><dt>Controls and evaluation</dt><dd><ul><li>People review every flag, every uncertain case and a sample of the rest.</li><li><strong>Open:</strong> reviewer capacity and acceptance criteria.</li></ul></dd></div>
+            <div><dt>Risks, assumptions and next decision</dt><dd><ul><li>Assumes authorized, representative test cases are available.</li><li>Next: decide how to read the documents, and whether a model is needed.</li></ul></dd></div>
         </dl>
 
         <div style="margin: 2rem 0 1rem;"><a href="../assets/downloads/AI_Pattern_Decision_Record.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download the Blueprint (PDF)</a></div>
 
         <p class="caption">Two pages: a blank template and the completed insurer example.</p>
 
-        <h3 id="delivery">Separate delivery from runtime</h3>
+        <h3 id="delivery">Who uses it, and who runs it?</h3>
 
-        <p>The same pattern can be delivered in several ways.</p>
+        <p>People could use it as a shared team workflow, inside a business application or through chat. The insurer&rsquo;s staff already have an intake application, so test that first.</p>
+
+        <p>Separately, decide whether your team or a provider runs the software that coordinates the steps, tracks each case and handles failures.</p>
+
+        <h3 id="azure-options">Azure options to test</h3>
 
         <div class="table-scroll stack-table">
             <table>
-                <thead><tr><th scope="col">Delivery route</th><th scope="col">Fits</th><th scope="col">Key decision</th></tr></thead>
+                <thead><tr><th scope="col">Need</th><th scope="col">Candidates</th></tr></thead>
                 <tbody>
-                    <tr><td data-label="Delivery route"><strong>Shared team workflow</strong></td><td data-label="Fits">Repeatable internal tasks</td><td data-label="Key decision">Team ownership, connections and access to shared outputs</td></tr>
-                    <tr><td data-label="Delivery route"><strong>Embedded API or application</strong></td><td data-label="Fits">Work inside an existing business system</td><td data-label="Key decision">Integration, workflow runtime, state and support ownership</td></tr>
-                    <tr><td data-label="Delivery route"><strong>Chat extension or tool interface</strong></td><td data-label="Fits">Users who work inside chat</td><td data-label="Key decision">Whether a separate backend runs the task, and what tools may do</td></tr>
+                    <tr><td data-label="Need">Read documents</td><td data-label="Candidates">Azure Document Intelligence in Foundry, or another suitable document-processing option</td></tr>
+                    <tr><td data-label="Need">Run fixed steps</td><td data-label="Candidates">Azure Functions, Durable Functions or Logic Apps</td></tr>
+                    <tr><td data-label="Need">Control access</td><td data-label="Candidates">Microsoft Entra ID, with managed identities (no credentials to manage) where supported</td></tr>
+                    <tr><td data-label="Need">Show what&rsquo;s happening</td><td data-label="Candidates">Azure Monitor and Application Insights</td></tr>
+                    <tr><td data-label="Need">Manage API connections</td><td data-label="Candidates">API Management, only if an integration requirement justifies it</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <p>Who runs the system is a separate decision from the user interface. Application-managed and provider-managed runtimes divide orchestration, session state, tools, execution environment and recovery differently. A schedule or an interface does not grant permission to act.</p>
+        <p>These are candidates, not a design. Check regions, data rules and price first. Choosing a service doesn&rsquo;t make a design compliant.</p>
 
-        <h3 id="deal-breakers">Data residency can rule out an option</h3>
+        <h3 id="deal-breakers">One line in the docs can rule out an option</h3>
 
-        <p>As of 31 December 2026, OpenAI&rsquo;s documentation says its Agents API supports data residency only in the United States. It does not support Zero Data Retention, even with a self-hosted sandbox (<a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener">OpenAI docs</a>).</p>
+        <p>As of December 31, 2026, OpenAI&rsquo;s documentation says its Agents API supports data residency only in the United States. It doesn&rsquo;t support Zero Data Retention, even with a self-hosted sandbox (<a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener">OpenAI docs</a>).</p>
 
-        <p>Verify the endpoint, region, availability and contractual coverage. Don&rsquo;t generalize this restriction to other APIs or to Azure services.</p>
+        <p>That limit belongs to one API. Check OpenAI&rsquo;s other APIs and Azure services separately.</p>
 
-        <h3>Azure implementation candidates</h3>
+        <h2 id="validate"><span class="gradient-text">5. The Cheaper Model Can Cost More</span></h2>
 
-        <div class="table-scroll stack-table">
+        <p id="cost"><strong>Option B&rsquo;s processing costs three times as much, yet each accepted case costs about 43% less.</strong> These figures are hypothetical, for the same 200 cases.</p>
+
+        <div class="table-scroll compare">
             <table>
-                <thead><tr><th scope="col">Capability</th><th scope="col">Options to assess</th></tr></thead>
+                <thead><tr><th scope="col">Metric</th><th scope="col">Option A</th><th scope="col">Option B</th></tr></thead>
                 <tbody>
-                    <tr><td data-label="Capability"><strong>Document processing</strong></td><td data-label="Options to assess">Azure Document Intelligence in Foundry, suitable models or conventional processing</td></tr>
-                    <tr><td data-label="Capability"><strong>Knowledge grounding</strong></td><td data-label="Options to assess">Foundry IQ (Azure AI Search) and Microsoft Foundry models</td></tr>
-                    <tr><td data-label="Capability"><strong>Fixed workflows</strong></td><td data-label="Options to assess">Azure Functions, Durable Functions, Logic Apps</td></tr>
-                    <tr><td data-label="Capability"><strong>Agent orchestration</strong></td><td data-label="Options to assess">Microsoft Foundry Agent Service or application-managed agent frameworks</td></tr>
-                    <tr><td data-label="Capability"><strong>Integration and identity</strong></td><td data-label="Options to assess">API Management, Microsoft Entra ID, managed identities where supported</td></tr>
-                    <tr><td data-label="Capability"><strong>Operations and secrets</strong></td><td data-label="Options to assess">Azure Monitor, Application Insights, Key Vault</td></tr>
+                    <tr><td data-label="Metric">Cases processed</td><td data-label="Option A">200</td><td data-label="Option B">200</td></tr>
+                    <tr><td data-label="Metric">Processing cost, including retries</td><td data-label="Option A">$30</td><td data-label="Option B">$90</td></tr>
+                    <tr><td data-label="Metric">Review time per case</td><td data-label="Option A">5 minutes</td><td data-label="Option B">3 minutes</td></tr>
+                    <tr><td data-label="Metric">Review cost at $30/hour</td><td data-label="Option A">$500</td><td data-label="Option B">$300</td></tr>
+                    <tr><td data-label="Metric">Accepted cases</td><td data-label="Option A">140</td><td data-label="Option B">180</td></tr>
+                    <tr><td data-label="Metric">Total in-scope cost</td><td data-label="Option A">$530</td><td data-label="Option B">$390</td></tr>
+                    <tr><td data-label="Metric">Cost per accepted case</td><td data-label="Option A"><strong>$3.79</strong></td><td data-label="Option B"><strong>$2.17</strong></td></tr>
                 </tbody>
             </table>
         </div>
 
-        <p>These are candidates, not a deployment design. Select technologies after validating requirements, availability, data boundaries, commercial terms and operating responsibilities.</p>
+        <p>People spend less time checking Option B, and more of its results are accepted. <strong>Cost per accepted result = total in-scope cost &divide; number of accepted results.</strong></p>
 
-        <h2 id="validate"><span class="gradient-text">5. Validate Quality, Control and Cost</span></h2>
+        <p>These aren&rsquo;t measured savings or real model prices. A full estimate also covers infrastructure, integration, tools, rework, support and exception handling. Compare it with what manual processing costs today.</p>
 
-        <h3 id="human-review">Human review must be a real control</h3>
+        <h3 id="human-review">Four questions to test</h3>
 
-        <p>Every proposed flag and uncertain case needs an intake review. Sample unflagged cases too, with extra coverage for high-risk scenarios, to detect missed documents.</p>
+        <ol class="path" role="list">
+            <li>
+                <span class="num">1</span>
+                <p><strong>Is it right?</strong></p>
+                <p>Count false flags as well as missed documents.</p>
+            </li>
+            <li>
+                <span class="num">2</span>
+                <p><strong>Can people keep up?</strong></p>
+                <p>Measure the time and cost of reviews and exceptions. Hold or escalate missed reviews: silence isn&rsquo;t approval.</p>
+            </li>
+            <li>
+                <span class="num">3</span>
+                <p><strong>Are the controls enforced?</strong></p>
+                <p>Test access, permissions and approvals, and treat incoming documents as untrusted. Block unauthorized actions before they happen. A log only records them afterward.</p>
+            </li>
+            <li>
+                <span class="num">4</span>
+                <p><strong>Does it hold up?</strong></p>
+                <p>Test recovery, speed and value against the manual baseline.</p>
+            </li>
+        </ol>
 
-        <div class="table-scroll stack-table">
-            <table>
-                <thead><tr><th scope="col">Control</th><th scope="col">Proposed rule</th></tr></thead>
-                <tbody>
-                    <tr><td data-label="Control"><strong>Reviewer</strong></td><td data-label="Proposed rule">Named intake reviewer, accountable lead and delegate</td></tr>
-                    <tr><td data-label="Control"><strong>Criteria</strong></td><td data-label="Proposed rule">Document identity, policy-type requirement and evidence</td></tr>
-                    <tr><td data-label="Control"><strong>Uncertainty or missed approval</strong></td><td data-label="Proposed rule">Hold, correct or escalate. Silence is not approval</td></tr>
-                    <tr><td data-label="Control"><strong>Evidence</strong></td><td data-label="Proposed rule">Record the decision, reason, reviewer and relevant version. Minimize sensitive logs</td></tr>
-                </tbody>
-            </table>
-        </div>
+        <p><strong>Match the review to the risk.</strong> In a customer story published by OpenAI, Wayfair requires supplier confirmation for low-confidence or high-risk product-data changes (<a href="https://openai.com/index/wayfair/" target="_blank" rel="noopener">OpenAI customer story</a>). It&rsquo;s vendor-published, not proof for an insurer.</p>
 
-        <p>Wayfair&rsquo;s product-data corrections show review set by risk: low-confidence or high-risk changes need supplier confirmation (<a href="https://openai.com/index/wayfair/" target="_blank" rel="noopener">OpenAI customer story</a>). It is vendor-published evidence, not proof that this approach meets an insurer&rsquo;s requirements.</p>
+        <p>Record each decision, its reason, the reviewer and the rule version. Keep sensitive data out of logs where you can.</p>
 
-        <h3>Measure the complete workflow</h3>
-
-        <p>Compare alternatives using the same authorized cases, reference answers and business-agreed acceptance criteria.</p>
-
-        <div class="table-scroll stack-table">
-            <table>
-                <thead><tr><th scope="col">Measure</th><th scope="col">Evidence required</th></tr></thead>
-                <tbody>
-                    <tr><td data-label="Measure"><strong>Extraction and detection</strong></td><td data-label="Evidence required">Field accuracy, precision, recall and false negatives by case type</td></tr>
-                    <tr><td data-label="Measure"><strong>Business performance</strong></td><td data-label="Evidence required">Handling time, reviewer effort, escalation and end-to-end latency</td></tr>
-                    <tr><td data-label="Measure"><strong>Security</strong></td><td data-label="Evidence required">Access isolation, untrusted document instructions and denied actions</td></tr>
-                    <tr><td data-label="Measure"><strong>Reliability</strong></td><td data-label="Evidence required">Tool failures, repeat actions, interruptions and safe recovery</td></tr>
-                    <tr><td data-label="Measure"><strong>Commercial value</strong></td><td data-label="Evidence required">Cost per accepted result against the existing manual baseline</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <p>Treat external documents and tool outputs as untrusted. Enforce least privilege, policy checks and applicable approvals before consequential actions. Define alerting, operational ownership, state and retention. Logs alone don&rsquo;t prevent unauthorized action.</p>
-
-        <h3 id="cost">Cost per accepted result</h3>
-
-        <p>A cheaper model can cost more to operate if its outputs need extra correction. These figures are <strong>hypothetical</strong>, for the same 200 cases.</p>
-
-        <div class="table-scroll stack-table">
-            <table>
-                <thead><tr><th scope="col">Illustrative experiment</th><th scope="col">Option A</th><th scope="col">Option B</th></tr></thead>
-                <tbody>
-                    <tr><td data-label="Illustrative experiment">Processing cost, including retries</td><td data-label="Option A">$30</td><td data-label="Option B">$90</td></tr>
-                    <tr><td data-label="Illustrative experiment">Review time per case</td><td data-label="Option A">5 min</td><td data-label="Option B">3 min</td></tr>
-                    <tr><td data-label="Illustrative experiment">Review cost at $30/hour</td><td data-label="Option A">$500</td><td data-label="Option B">$300</td></tr>
-                    <tr><td data-label="Illustrative experiment">Accepted cases</td><td data-label="Option A">140</td><td data-label="Option B">180</td></tr>
-                    <tr><td data-label="Illustrative experiment">Total in-scope cost</td><td data-label="Option A">$530</td><td data-label="Option B">$390</td></tr>
-                    <tr><td data-label="Illustrative experiment">Cost per accepted case</td><td data-label="Option A"><strong>$3.79</strong></td><td data-label="Option B"><strong>$2.17</strong></td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <p>Option B costs about 43% less per accepted case in this example.</p>
-
-        <p><strong>Formula:</strong> Total in-scope cost &divide; results that pass the agreed acceptance criteria.</p>
-
-        <p>A real estimate must include relevant infrastructure, integration, tools, rework, support and exception handling. Compare it with manual-processing costs, volumes and service levels. This demonstrates a method, not measured savings or actual model prices.</p>
+        <h2 id="evidence"><span class="gradient-text">6. What Must Be Proven Before You Price</span></h2>
 
         <span class="anchor" id="design"></span>
         <span class="anchor" id="pressure-test"></span>
-        <span class="anchor" id="closing"></span>
         <span class="anchor" id="quick-answers"></span>
-        <h2 id="evidence"><span class="gradient-text">6. Evidence Before Commitment</span></h2>
 
-        <p>A blueprint can contain open questions. A design or commercial commitment must not conceal them.</p>
+        <p>An early estimate is fine if its assumptions sit beside it. A binding price needs evidence.</p>
 
         <div class="table-scroll stack-table">
             <table>
-                <thead><tr><th scope="col">Gate</th><th scope="col">Evidence</th><th scope="col">Accountable role</th></tr></thead>
+                <thead><tr><th scope="col">Gate</th><th scope="col">Evidence required</th><th scope="col">Who confirms it</th></tr></thead>
                 <tbody>
-                    <tr><td data-label="Gate"><strong>Business scope</strong></td><td data-label="Evidence">Outcome, baseline and agreed boundaries</td><td data-label="Accountable role">Business owner</td></tr>
-                    <tr><td data-label="Gate"><strong>Architecture choice</strong></td><td data-label="Evidence">Same-case comparison of simpler alternatives</td><td data-label="Accountable role">Solution architect</td></tr>
-                    <tr><td data-label="Gate"><strong>Data and security</strong></td><td data-label="Evidence">Source ownership, access, processing region, retention and permissions</td><td data-label="Accountable role">Security and data owners</td></tr>
-                    <tr><td data-label="Gate"><strong>Integration and operation</strong></td><td data-label="Evidence">Supported interfaces, state, failure recovery and support ownership</td><td data-label="Accountable role">Engineering and operations leads</td></tr>
-                    <tr><td data-label="Gate"><strong>Evaluation</strong></td><td data-label="Evidence">Agreed thresholds, failure cases and results</td><td data-label="Accountable role">Business and AI engineering leads</td></tr>
-                    <tr><td data-label="Gate"><strong>Commercial viability</strong></td><td data-label="Evidence">Measured accepted-result costs and sensitivity to volume</td><td data-label="Accountable role">Commercial/FinOps lead</td></tr>
+                    <tr><td data-label="Gate">Business scope</td><td data-label="Evidence required">Outcome, current baseline and agreed boundaries</td><td data-label="Who confirms it">Business owner</td></tr>
+                    <tr><td data-label="Gate">Architecture choice</td><td data-label="Evidence required">Simpler alternatives tested on the same cases</td><td data-label="Who confirms it">Solution architect</td></tr>
+                    <tr><td data-label="Gate">Data and security</td><td data-label="Evidence required">Data ownership, access, region, retention and permissions</td><td data-label="Who confirms it">Security and data owners</td></tr>
+                    <tr><td data-label="Gate">Integration and operations</td><td data-label="Evidence required">Supported interfaces, failure recovery and a named support owner</td><td data-label="Who confirms it">Engineering and operations leads</td></tr>
+                    <tr><td data-label="Gate">Evaluation</td><td data-label="Evidence required">Agreed acceptance criteria, and results against them</td><td data-label="Who confirms it">Business and AI engineering leads</td></tr>
+                    <tr><td data-label="Gate">Commercial viability</td><td data-label="Evidence required">Measured cost per accepted result, and how volume changes it</td><td data-label="Who confirms it">Commercial or FinOps (cloud cost) lead</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <p><strong>Next action:</strong> Take one AI opportunity from your pipeline and fill in the four blueprint sections. Give each material unknown an owner, the evidence required and a decision that the evidence could change.</p>
+        <p><strong>Try it this week.</strong> Take an AI opportunity from your pipeline and complete the blueprint. Give each material unknown an owner, the evidence it needs and a decision it could change.</p>
 
-        <p class="rule">Don&rsquo;t put an agent in an estimate because it sounds advanced. Add autonomy when the business workflow requires it and evaluation supports it.</p>
+        <p class="rule" id="closing">Do not add an agent because it sounds advanced. Add autonomy when the business workflow requires it and the evidence supports it.</p>
 
-        <p>For related discovery and delivery practices, see my <a href="2026-10-27-ai-presales-playbook-from-interest-to-next-step.html">AI pre-sales playbook</a> and <a href="https://fde.upendrakumar.com/" target="_blank" rel="noopener">Roadmap to FDE</a>.</p>
-
-        <h3 id="sources">References and scope</h3>
+        <h2 id="sources"><span class="gradient-text">References and Related Reading</span></h2>
 
         <ul>
             <li><a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Microsoft Azure Architecture Center: AI agent orchestration patterns</a></li>
             <li><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener">OpenAI: Agents API overview and data controls</a></li>
-            <li><a href="https://openai.com/index/wayfair/" target="_blank" rel="noopener">OpenAI: Wayfair customer story</a> (vendor-published, 25 September 2026)</li>
+            <li><a href="https://openai.com/index/wayfair/" target="_blank" rel="noopener">OpenAI: Wayfair customer story</a> (vendor-published, September 25, 2026)</li>
+            <li>From me: the <a href="2026-10-27-ai-presales-playbook-from-interest-to-next-step.html">AI pre-sales playbook</a> and <a href="https://fde.upendrakumar.com/" target="_blank" rel="noopener">Roadmap to FDE</a></li>
         </ul>
 
-        <p class="caption">Sources checked on 31 December 2026. This article represents my personal views, not my employer&rsquo;s position. The insurer and cost figures are illustrative, not client evidence. Revalidate changing product and service details before implementation.</p>
+        <p class="caption">Sources checked on December 31, 2026. This article represents my personal views, not my employer&rsquo;s position. The insurer and cost figures are illustrative, not client evidence. Recheck product and service details before you build.</p>
 
         <!-- Social Share Section -->
         <div class="social-share-container">
