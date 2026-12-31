@@ -564,6 +564,8 @@
         .path .end::before { content: ""; position: absolute; left: 0.6875rem; top: 0.6rem; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: #93c5fd; }
         .blog-post-content .path li:last-child:not(.end) { padding-bottom: 0; }
         .blog-post-content .path li:last-child:not(.end)::before { display: none; }
+        .compare th, .compare td + td { white-space: nowrap; }
+        .nav-brand a:focus-visible { display: inline-block; outline: 2px solid #60a5fa; outline-offset: 3px; }
         @media (max-width: 768px) { .compare table { min-width: 0 !important; } body .blog-post-content .compare :is(th, td) { padding: 0.75rem 0.5rem !important; } }
         .takeaway { max-width: 43rem; }
         body .blog-post-content .takeaway p { font-size: 1.1875rem !important; line-height: 1.6 !important; margin-bottom: 1.25rem !important; }
@@ -717,46 +719,43 @@
 
         <h2 id="ladder"><span class="gradient-text">2. Choose the Simplest Viable Approach</span></h2>
 
-        <p>Ask these questions in order and stop at the first yes. That&rsquo;s your candidate to test, not your final decision.</p>
+        <p>Ask these four questions in order and stop at the first yes. That&rsquo;s your candidate to test, not your final decision.</p>
 
         <ol class="path" role="list">
             <li>
                 <span class="num">1</span>
-                <p><strong>Can fixed rules do the job?</strong></p>
-                <p>Use ordinary automation, not AI.</p>
+                <p><strong>Can conventional automation meet the requirement?</strong></p>
+                <p>Use rules and ordinary software.</p>
             </li>
             <li>
                 <span class="num">2</span>
-                <p><strong>Can one AI call do it on its own?</strong></p>
-                <p>Use a single model call.</p>
+                <p><strong>Can one bounded AI call do the AI task?</strong></p>
+                <p>Call a model once, with a defined input, output and limits.</p>
             </li>
             <li>
                 <span class="num">3</span>
-                <p><strong>Can you map every step and branch in advance?</strong></p>
-                <p>Build a fixed workflow with AI steps, also called a deterministic AI workflow.</p>
+                <p><strong>Can software define the steps and branches in advance?</strong></p>
+                <p>Build a fixed workflow with AI steps, often called a deterministic AI workflow. The route is fixed; the model&rsquo;s answers can still vary.</p>
             </li>
             <li>
                 <span class="num">4</span>
-                <p><strong>Must the system choose its own next step?</strong></p>
-                <p>Test one agent with clear limits, then ask question 5.</p>
-            </li>
-            <li>
-                <span class="num">5</span>
-                <p><strong>Do several specialized agents beat one?</strong></p>
-                <p>Add them only if the gain is worth the extra cost and coordination.</p>
+                <p><strong>Must the model plan or choose tools as it goes?</strong></p>
+                <p>Test one agent with clear limits.</p>
             </li>
             <li class="end"><p><strong>Nothing fits?</strong> Rethink the workflow or narrow the scope.</p></li>
         </ol>
 
-        <p><strong>The insurer stops at question 3.</strong> Rules alone can&rsquo;t read the documents, and one AI call can&rsquo;t also run the checks and get a person&rsquo;s review. But every step is known in advance.</p>
+        <p><strong>The insurer stops at question 3.</strong> Rules alone can&rsquo;t read the documents, so it needs recognition: conventional OCR, a specialist service or an AI model. Checks and review follow, and every branch is known in advance.</p>
 
-        <p>That&rsquo;s the real test: <strong>an agent chooses its own next step.</strong> Using tools, running on a schedule or asking for approval doesn&rsquo;t make a workflow an agent.</p>
+        <p>That&rsquo;s the real test: <strong>an agent&rsquo;s model decides what to do next.</strong> Conditional branches, tool use, scheduling, retrieval (RAG) and human review don&rsquo;t automatically make a workflow an agent.</p>
 
-        <p>The principle is Microsoft&rsquo;s: &ldquo;use the lowest level of complexity that reliably meets your requirements&rdquo; (<a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center</a>). The five questions are my interpretation, not an official Microsoft framework.</p>
+        <p><strong>Using several agents is a separate decision.</strong> Add them only when tests show they beat one agent, or a simpler design, by enough to repay the extra cost and coordination.</p>
+
+        <p>The principle is Microsoft&rsquo;s: &ldquo;use the lowest level of complexity that reliably meets your requirements&rdquo; (<a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center</a>). The four questions are my interpretation, not an official Microsoft framework.</p>
 
         <h3 id="patterns">What the insurer combines</h3>
 
-        <p>The five questions set how much freedom the system gets. Patterns describe the work it does. The insurer combines three:</p>
+        <p>These questions set how much freedom the system gets. Patterns describe the work it does. The insurer combines three:</p>
 
         <ul>
             <li><strong>Structured extraction and transformation</strong> turns documents into fields that rules can check. Test accuracy and missing fields.</li>
@@ -772,10 +771,8 @@
             <li><strong>Agentic orchestration:</strong> when the next step can&rsquo;t be known in advance. Rule out a fixed workflow first.</li>
             <li><strong>Multimodal processing:</strong> when images or layouts carry meaning. It could help the insurer read scans, but isn&rsquo;t required. Test unclear images.</li>
             <li><strong>Voice and real-time interaction:</strong> when people must speak or work hands-free. Check delay, consent, accessibility and speech errors.</li>
-            <li><strong>Hybrid architecture:</strong> when several patterns serve one outcome, as here. Justify each addition.</li>
+            <li><strong>Hybrid architecture:</strong> when several patterns serve one outcome, as here. It combines patterns without adding autonomy. Justify each addition.</li>
         </ul>
-
-        <p>RAG, human review and multimodal processing aren&rsquo;t levels of autonomy. A system can use all three without an agent.</p>
 
         <h2 id="the-ask"><span class="gradient-text">3. See the Insurer&rsquo;s Solution Work</span></h2>
 
@@ -785,17 +782,18 @@
             <p class="tree-title">Version one: proposed workflow</p>
             <ol>
                 <li><div class="node">Authorized documents</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node">Read the documents and extract fields</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node q">Is the input clear and usable?</div><div class="side"><span class="lab">No <span aria-hidden="true">&rarr;</span></span> <span class="out">Exception queue, then straight to human review</span></div><div class="down">Yes <span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node">Rules check for missing documents</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node person">A person reviews flags and exceptions</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
-                <li><div class="node end">Reviewed intake result</div></li>
+                <li><div class="node">Recognize text and extract fields</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
+                <li><div class="node q">Is the input usable?</div><div class="side"><span class="lab">No <span aria-hidden="true">&rarr;</span></span> <span class="out">Exception review by a person</span></div><div class="down">Yes <span aria-hidden="true">&darr;</span></div></li>
+                <li><div class="node">Check against approved document rules</div><div class="down"><span aria-hidden="true">&darr;</span></div></li>
+                <li><div class="node q">Is a document flagged as missing?</div><div class="side"><span class="lab">No <span aria-hidden="true">&rarr;</span></span> <span class="out">Normal processing, with risk-based sample checks</span></div><div class="down">Yes <span aria-hidden="true">&darr;</span></div></li>
+                <li><div class="node person">A person confirms the flag</div><div class="side"><span class="lab">Not resolved <span aria-hidden="true">&rarr;</span></span> <span class="out">Hold or escalate</span></div><div class="down">Resolved <span aria-hidden="true">&darr;</span></div></li>
+                <li><div class="node end">Reviewed outcome</div></li>
             </ol>
         </figure>
 
         <p><strong>What it must not do:</strong> contact customers, update the core policy system, or make eligibility or underwriting decisions.</p>
 
-        <p><strong>What people do:</strong> review every flag and uncertain case. They also check a sample of unflagged cases, because a missed document raises no flag.</p>
+        <p><strong>What people do:</strong> review every flag and exception; an unresolved one holds or escalates. They also check a risk-based sample of unflagged cases. Sampling can&rsquo;t catch every missed document.</p>
 
         <p><strong>What&rsquo;s still open:</strong> how to read the documents. Compare conventional text recognition (OCR), a specialist document service and an AI model on the same authorized files. If the simpler option is good enough, drop the model.</p>
 
@@ -841,8 +839,8 @@
             <table>
                 <thead><tr><th scope="col">Need</th><th scope="col">Candidates</th></tr></thead>
                 <tbody>
-                    <tr><td data-label="Need">Read documents</td><td data-label="Candidates">Azure Document Intelligence in Foundry, or another suitable document-processing option</td></tr>
-                    <tr><td data-label="Need">Run fixed steps</td><td data-label="Candidates">Azure Functions, Durable Functions or Logic Apps</td></tr>
+                    <tr><td data-label="Need">Recognize and extract</td><td data-label="Candidates">Azure Document Intelligence in Foundry, or another suitable document-processing option</td></tr>
+                    <tr><td data-label="Need">Check rules and route</td><td data-label="Candidates">Azure Functions, Durable Functions or Logic Apps</td></tr>
                     <tr><td data-label="Need">Control access</td><td data-label="Candidates">Microsoft Entra ID, with managed identities (no credentials to manage) where supported</td></tr>
                     <tr><td data-label="Need">Show what&rsquo;s happening</td><td data-label="Candidates">Azure Monitor and Application Insights</td></tr>
                     <tr><td data-label="Need">Manage API connections</td><td data-label="Candidates">API Management, only if an integration requirement justifies it</td></tr>
@@ -867,8 +865,8 @@
                 <thead><tr><th scope="col">Metric</th><th scope="col">Option A</th><th scope="col">Option B</th></tr></thead>
                 <tbody>
                     <tr><td data-label="Metric">Cases processed</td><td data-label="Option A">200</td><td data-label="Option B">200</td></tr>
-                    <tr><td data-label="Metric">Processing cost, including retries</td><td data-label="Option A">$30</td><td data-label="Option B">$90</td></tr>
-                    <tr><td data-label="Metric">Review time per case</td><td data-label="Option A">5 minutes</td><td data-label="Option B">3 minutes</td></tr>
+                    <tr><td data-label="Metric">Processing, with retries</td><td data-label="Option A">$30</td><td data-label="Option B">$90</td></tr>
+                    <tr><td data-label="Metric">Review time per case</td><td data-label="Option A">5 min</td><td data-label="Option B">3 min</td></tr>
                     <tr><td data-label="Metric">Review cost at $30/hour</td><td data-label="Option A">$500</td><td data-label="Option B">$300</td></tr>
                     <tr><td data-label="Metric">Accepted cases</td><td data-label="Option A">140</td><td data-label="Option B">180</td></tr>
                     <tr><td data-label="Metric">Total in-scope cost</td><td data-label="Option A">$530</td><td data-label="Option B">$390</td></tr>
@@ -876,6 +874,8 @@
                 </tbody>
             </table>
         </div>
+
+        <p>An <strong>accepted case</strong> meets the agreed criteria for identifying documents, detecting what&rsquo;s missing and review. Compare options only on equivalent test cases, quality thresholds and risk requirements.</p>
 
         <p>People spend less time checking Option B, and more of its results are accepted. <strong>Cost per accepted result = total in-scope cost &divide; number of accepted results.</strong></p>
 
@@ -951,15 +951,15 @@
         <div class="social-share-container">
             <p style="color: #94a3b8; font-size: 0.8rem; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700;">Spread the Insight</p>
             <div class="social-share-buttons">
-                <a href="#" class="share-btn linkedin" onclick="shareOnLinkedIn(event)" title="Share on LinkedIn" aria-label="Share on LinkedIn">
+                <button type="button" class="share-btn linkedin" onclick="shareOnLinkedIn(event)" title="Share on LinkedIn" aria-label="Share on LinkedIn">
                     <i class="fab fa-linkedin"></i> LinkedIn
-                </a>
-                <a href="#" class="share-btn twitter" onclick="shareOnTwitter(event)" title="Share on X (Twitter)" aria-label="Share on Twitter">
+                </button>
+                <button type="button" class="share-btn twitter" onclick="shareOnTwitter(event)" title="Share on X (Twitter)" aria-label="Share on Twitter">
                     <i class="fab fa-x-twitter"></i> Twitter
-                </a>
-                <a href="#" class="share-btn facebook" onclick="shareOnFacebook(event)" title="Share on Facebook">
+                </button>
+                <button type="button" class="share-btn facebook" onclick="shareOnFacebook(event)" title="Share on Facebook">
                     <i class="fab fa-facebook-f"></i> Facebook
-                </a>
+                </button>
                 <button class="share-btn copy-link" onclick="copyPageLink(this)" title="Copy Link" aria-label="Copy Page Link">
                     <i class="fas fa-link"></i> <span class="btn-text">Copy Link</span>
                 </button>

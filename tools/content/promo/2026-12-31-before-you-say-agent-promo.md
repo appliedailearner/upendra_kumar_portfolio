@@ -14,7 +14,7 @@ Your client asks for an AI agent. The right answer may be no.
 **Why it matters:** A price built on untested assumptions is a guess, and the pricier model can turn out to be the cheaper choice.
 
 In my latest post, I follow one illustrative insurer through:
-*   **The Choice:** Five questions that lead to the simplest approach worth testing.
+*   **The Choice:** Four questions that lead to the simplest approach worth testing.
 *   **The Blueprint:** Four sections on one page, with the open questions marked.
 *   **The Cost:** A hypothetical test where the option that costs more to run is about 43% cheaper per accepted case.
 
