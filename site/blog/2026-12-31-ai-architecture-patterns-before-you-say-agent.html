@@ -537,19 +537,49 @@
             .blog-post-meta { flex-wrap: wrap; gap: 1rem; }
             .blog-post-content .lead { font-size: 1.2rem !important; padding-left: 1rem !important; }
         }
-        /* Diagrams: one column, side branches to the right */
-        .tree { margin: 2.5rem 0; padding: 0; max-width: 43rem; }
-        body .blog-post-content .tree-title { font-size: 1.1875rem !important; font-weight: 600; color: #f1f5f9 !important; margin: 0 0 1rem; }
-        .tree ol { list-style: none; margin: 0; padding: 0; }
-        body .blog-post-content .tree li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1rem; align-items: center; margin: 0; font-size: 1.0625rem !important; line-height: 1.45 !important; }
-        .tree .node { border: 1px solid #475569; border-radius: 8px; padding: 0.75rem 1rem; color: #e2e8f0; }
-        .tree .q { border-color: #60a5fa; }
-        .tree .person { border-color: #fbbf24; }
-        .tree .end { border-color: #34d399; }
-        .tree .side { color: #cbd5e1; }
-        .tree .lab, .tree .down { color: #93c5fd; font-weight: 600; }
-        .tree .down { grid-column: 1; text-align: center; padding: 0.3rem 0; }
-        .tree figcaption { margin-top: 1rem; }
+        /* Visuals: blue = software, purple = AI, amber = person, green = done */
+        .box, .key span { --c: #60a5fa; --f: #15284a; }
+        .ai { --c: #c084fc !important; --f: #2a1d4a !important; }
+        .person { --c: #fbbf24 !important; --f: #33290f !important; }
+        .done { --c: #34d399 !important; --f: #0f332b !important; }
+        .stop { --c: #94a3b8 !important; --f: #1e293b !important; }
+        .box { display: flex; gap: 0.85rem; align-items: center; background: var(--f); border: 1px solid var(--c); border-radius: 12px; padding: 0.8rem 1rem; color: #f1f5f9; min-width: 0; }
+        .box > i { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #0f172a; font-size: 1.0625rem; }
+        .who { display: block; font-size: 1.0625rem; font-weight: 700; color: var(--c); line-height: 1.4; }
+        .flow { font-size: 1.0625rem; margin: 2.5rem 0; padding: 0; max-width: 43rem; }
+        .flow > figcaption { font-size: 1.1875rem; font-weight: 600; color: #f1f5f9; margin-bottom: 1rem; }
+        body .blog-post-content p.key { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0 0 1.25rem; font-size: 1.0625rem; }
+        body .blog-post-content .key span { font-size: 1.0625rem; font-weight: 600; color: var(--c); }
+        .blog-post-content .flow ol { list-style: none; margin: 0; padding: 0; }
+        body .blog-post-content .flow li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; align-items: center; margin: 0; font-size: 1.0625rem !important; line-height: 1.45 !important; }
+        body .blog-post-content .flow li + li { margin-top: 2.25rem; }
+        .flow li + li::before { content: ""; position: absolute; left: calc(25% - 1rem - 1px); top: -2.25rem; height: 2.25rem; width: 2px; background: #64748b; }
+        .flow li + li::after { content: ""; position: absolute; left: calc(25% - 1rem - 6px); top: -7px; border: 6px solid transparent; border-top-color: #94a3b8; border-bottom: 0; }
+        .came { font-size: 1.0625rem; position: absolute; left: calc(25% - 1rem + 0.75rem); top: -1.85rem; font-weight: 700; color: #cbd5e1; }
+        .branch { position: relative; }
+        .branch::before { content: ""; position: absolute; right: 100%; top: 50%; width: 4rem; height: 2px; background: #64748b; }
+        .lab { position: absolute; right: 100%; bottom: 50%; width: 4rem; text-align: center; font-size: 1.0625rem; font-weight: 700; color: #cbd5e1; padding-bottom: 0.2rem; }
+        .lab:has(+ .box) { white-space: nowrap; }
+        .blog-post-content .cards { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: 0.75rem; max-width: 43rem; }
+        .cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        body .blog-post-content > ul.cards > li { margin: 0; padding: 1rem 1.1rem; background: #16223b; border-top: 3px solid #60a5fa; border-radius: 10px; font-size: 1.0625rem !important; line-height: 1.55 !important; }
+        .cards li > i { display: block; color: #93c5fd; font-size: 1.45rem; margin-bottom: 0.6rem; }
+        .cards li > strong { display: block; margin-bottom: 0.25rem; }
+        .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1.5rem 0 2rem; max-width: 43rem; font-size: 1.0625rem; }
+        body .blog-post-content .pair strong { display: block; font-size: 1.45rem; }
+        @media (max-width: 768px) {
+            .cards.three, .cards.two { grid-template-columns: minmax(0, 1fr); }
+            body .blog-post-content .flow li { grid-template-columns: minmax(0, 1fr); }
+            .flow li + li::before { left: 1.5rem; }
+            .flow li + li::after { left: calc(1.5rem - 5px); }
+            .came { left: 2.5rem; }
+            .branch { margin: 0.5rem 0 0 2.5rem; }
+            .branch::before { right: auto; left: -1rem; top: -0.5rem; bottom: 0; width: 2px; height: auto; }
+            .lab { position: static; display: block; width: auto; text-align: left; }
+            .pair { gap: 0.5rem; }
+            .pair .box { flex-direction: column; text-align: center; }
+        }
         /* Smooth scrolling stops short of linked sections when web fonts load mid-scroll */
         html { scroll-behavior: auto; }
         .anchor { display: block; }
@@ -575,10 +605,6 @@
         body .blog-post-content .record li { font-size: 1.0625rem !important; line-height: 1.6 !important; margin: 0 0 0.35rem; }
         body .blog-post-content h3 { font-family: 'Inter', sans-serif !important; font-weight: 600 !important; font-size: 1.25rem !important; line-height: 1.4 !important; color: #f1f5f9 !important; margin: 3rem 0 1rem; }
         @media (min-width: 1201px) and (max-width: 1340px) { .toc-container { width: 225px; margin-left: -250px; } }
-        @media (max-width: 768px) {
-            body .blog-post-content .tree li { grid-template-columns: minmax(0, 1fr); }
-            .tree .side { padding: 0.5rem 0 0 1.25rem; }
-        }
     </style>
 
     <!-- Performance: Preconnect to Font & Script Servers -->
@@ -692,10 +718,10 @@
             <p>A fixed workflow is enough: AI reads the documents, approved rules flag what is missing, and a person reviews every flag.</p>
         </div>
 
-        <ul>
-            <li><strong>Start simple.</strong> Microsoft&rsquo;s <a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center</a> advises the lowest level of complexity that reliably meets your requirements.</li>
-            <li><strong>Test before you commit.</strong> One serious miss can keep a release closed, even when most cases pass.</li>
-            <li><strong>Price the result, not the call.</strong> A model that costs more to run can cost less per accepted case.</li>
+        <ul class="cards three" role="list">
+            <li><i class="fas fa-stairs" aria-hidden="true"></i><strong>Start simple.</strong> Microsoft&rsquo;s <a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center</a> advises the lowest level of complexity that reliably meets your requirements.</li>
+            <li><i class="fas fa-flask" aria-hidden="true"></i><strong>Test before you commit.</strong> One serious miss can keep a release closed, even when most cases pass.</li>
+            <li><i class="fas fa-tag" aria-hidden="true"></i><strong>Price the result, not the call.</strong> A model that costs more to run can cost less per accepted case.</li>
         </ul>
 
         <h2 id="three-steps"><span class="gradient-text">1. Don&rsquo;t Jump From Request to Price</span></h2>
@@ -704,13 +730,18 @@
 
         <p>Three terms keep the discussion clear:</p>
 
-        <ul>
-            <li><strong>Pattern:</strong> the general shape of a solution.</li>
-            <li><strong>Blueprint:</strong> how that shape fits one client&rsquo;s work, including what you do not know yet.</li>
-            <li><strong>Design:</strong> how you will build and run it, once tests support it.</li>
+        <ul class="cards three" role="list">
+            <li><i class="fas fa-shapes" aria-hidden="true"></i><strong>Pattern:</strong> the general shape of a solution.</li>
+            <li><i class="fas fa-map" aria-hidden="true"></i><strong>Blueprint:</strong> how that shape fits one client&rsquo;s work, including what you do not know yet.</li>
+            <li><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i><strong>Design:</strong> how you will build and run it, once tests support it.</li>
         </ul>
 
-        <p>One question separates a workflow from an agent: who decides what happens next? In a workflow, your code does. In an agent, the model does.</p>
+        <p>One question separates a workflow from an agent: who decides what happens next?</p>
+
+        <div class="pair" role="group" aria-label="Workflow or agent">
+            <div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div><strong>Workflow</strong>Your code decides.</div></div>
+            <div class="box ai"><i class="fas fa-robot" aria-hidden="true"></i><div><strong>Agent</strong>The model decides.</div></div>
+        </div>
 
         <p>Looking things up does not make a system an agent. Retrieval-augmented generation (RAG) reads information. Agents take actions that change things in other systems.</p>
 
@@ -718,18 +749,14 @@
 
         <p>Ask four questions in order and stop at the first &ldquo;yes.&rdquo; That gives you a candidate to test, not a final commitment.</p>
 
-        <figure class="tree">
-            <p class="tree-title">Diagram 1: The four-question ladder</p>
+        <figure class="flow">
+            <figcaption>Diagram 1: The four-question ladder</figcaption>
             <ol role="list">
-                <li><div class="node q">1. Can ordinary software meet the requirement?</div><div class="side"><span class="lab">Yes &rarr;</span> Use rules and conventional automation.</div></li>
-                <li><div class="down">No &darr;</div></li>
-                <li><div class="node q">2. Can one bounded AI call do the AI task?</div><div class="side"><span class="lab">Yes &rarr;</span> Call a model once, with set input, output and limits.</div></li>
-                <li><div class="down">No &darr;</div></li>
-                <li><div class="node q">3. Can software define the steps in advance?</div><div class="side"><span class="lab">Yes &rarr;</span> Build a fixed workflow with AI steps.</div></li>
-                <li><div class="down">No &darr;</div></li>
-                <li><div class="node q">4. Must the model plan or choose tools as it goes?</div><div class="side"><span class="lab">Yes &rarr;</span> Test a single agent with clear limits.</div></li>
-                <li><div class="down">No &darr;</div></li>
-                <li><div class="node end">Rethink the workflow or narrow the scope.</div></li>
+                <li><div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div><span class="who">Question 1</span>Can ordinary software meet the requirement?</div></div><div class="branch"><span class="lab">Yes</span><div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div><span class="who">Use</span>Rules and conventional automation.</div></div></div></li>
+                <li><span class="came">No</span><div class="box ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><div><span class="who">Question 2</span>Can one bounded AI call do the AI task?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><div><span class="who">Use</span>One model call, with set input, output and limits.</div></div></div></li>
+                <li><span class="came">No</span><div class="box ai"><i class="fas fa-diagram-project" aria-hidden="true"></i><div><span class="who">Question 3</span>Can software define the steps in advance?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-diagram-project" aria-hidden="true"></i><div><span class="who">Use</span>A fixed workflow with AI steps.</div></div></div></li>
+                <li><span class="came">No</span><div class="box ai"><i class="fas fa-robot" aria-hidden="true"></i><div><span class="who">Question 4</span>Must the model plan or choose tools as it goes?</div></div><div class="branch"><span class="lab">Yes</span><div class="box ai"><i class="fas fa-robot" aria-hidden="true"></i><div><span class="who">Use</span>A single agent with clear limits, tested first.</div></div></div></li>
+                <li><span class="came">No</span><div class="box stop"><i class="fas fa-rotate-left" aria-hidden="true"></i><div><span class="who">None fit</span>Rethink the workflow or narrow the scope.</div></div></li>
             </ol>
         </figure>
 
@@ -766,20 +793,16 @@
 
         <p>Every path in version one is fixed in advance, including what happens when a scan is unreadable.</p>
 
-        <figure class="tree">
-            <p class="tree-title">Diagram 2: The insurer&rsquo;s fixed workflow</p>
+        <figure class="flow">
+            <figcaption>Diagram 2: The insurer&rsquo;s fixed workflow</figcaption>
+            <p class="key"><span class="sw"><i class="fas fa-gear" aria-hidden="true"></i> Software</span><span class="ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> AI</span><span class="person"><i class="fas fa-user" aria-hidden="true"></i> Person</span></p>
             <ol role="list">
-                <li><div class="node">Authorized documents enter intake.</div></li>
-                <li><div class="down">&darr;</div></li>
-                <li><div class="node">Text recognition reads each document into fields.</div></li>
-                <li><div class="down">&darr;</div></li>
-                <li><div class="node q">Is the input usable?</div><div class="side"><span class="lab">No &rarr;</span> A person reviews the exception.</div></li>
-                <li><div class="down">Yes &darr;</div></li>
-                <li><div class="node q">Do approved rules flag a missing document?</div><div class="side"><span class="lab">No &rarr;</span> Normal processing, with sample checks.</div></li>
-                <li><div class="down">Yes &darr;</div></li>
-                <li><div class="node person">A person confirms the flag.</div><div class="side"><span class="lab">Unresolved &rarr;</span> Hold or escalate.</div></li>
-                <li><div class="down">&darr;</div></li>
-                <li><div class="node end">Record the reviewed outcome.</div></li>
+                <li><div class="box sw"><i class="fas fa-file-arrow-up" aria-hidden="true"></i><div><span class="who">Software</span>Authorized documents enter intake.</div></div></li>
+                <li><div class="box ai"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><div><span class="who">AI</span>Text recognition reads each document into fields.</div></div></li>
+                <li><div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div><span class="who">Software</span>Is the input usable?</div></div><div class="branch"><span class="lab">No</span><div class="box person"><i class="fas fa-user" aria-hidden="true"></i><div><span class="who">Person</span>Reviews the exception.</div></div></div></li>
+                <li><span class="came">Yes</span><div class="box sw"><i class="fas fa-list-check" aria-hidden="true"></i><div><span class="who">Software</span>Do approved rules flag a missing document?</div></div><div class="branch"><span class="lab">No</span><div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div><span class="who">Software</span>Normal processing, with sample checks.</div></div></div></li>
+                <li><span class="came">Yes</span><div class="box person"><i class="fas fa-user" aria-hidden="true"></i><div><span class="who">Person</span>Confirms the flag.</div></div><div class="branch"><span class="lab">Unsure</span><div class="box person"><i class="fas fa-hand" aria-hidden="true"></i><div><span class="who">Person</span>Hold or escalate.</div></div></div></li>
+                <li><div class="box done"><i class="fas fa-circle-check" aria-hidden="true"></i><div><span class="who">Done</span>Record the reviewed outcome.</div></div></li>
             </ol>
         </figure>
 
@@ -793,24 +816,24 @@
 
         <p>If an agent is needed, let it propose while a separate, authorized service acts. Set these limits first:</p>
 
-        <ul>
-            <li><strong>Access:</strong> approved tools only, with the fewest permissions possible.</li>
-            <li><strong>Approval:</strong> a person approves before any serious or irreversible action.</li>
-            <li><strong>Limits:</strong> caps on steps, tool calls, time and spend.</li>
-            <li><strong>Proof:</strong> confirm each action worked, and keep an audit trail.</li>
-            <li><strong>Recovery:</strong> check what already happened before retrying.</li>
-            <li><strong>Escalation:</strong> a named person, channel and response time.</li>
+        <ul class="cards two" role="list">
+            <li><i class="fas fa-key" aria-hidden="true"></i><strong>Access:</strong> approved tools only, with the fewest permissions possible.</li>
+            <li><i class="fas fa-user-check" aria-hidden="true"></i><strong>Approval:</strong> a person approves before any serious or irreversible action.</li>
+            <li><i class="fas fa-gauge-high" aria-hidden="true"></i><strong>Limits:</strong> caps on steps, tool calls, time and spend.</li>
+            <li><i class="fas fa-receipt" aria-hidden="true"></i><strong>Proof:</strong> confirm each action worked, and keep an audit trail.</li>
+            <li><i class="fas fa-rotate-right" aria-hidden="true"></i><strong>Recovery:</strong> check what already happened before retrying.</li>
+            <li><i class="fas fa-bell" aria-hidden="true"></i><strong>Escalation:</strong> a named person, channel and response time.</li>
         </ul>
 
         <h2 id="decision-record"><span class="gradient-text">5. Put It on One Page Before Picking a Product</span></h2>
 
         <p>Write the candidate on one page before any vendor demo. The most valuable entries are what you do not know yet.</p>
 
-        <ul>
-            <li><strong>Outcome:</strong> flag missing documents for intake staff. Open: today&rsquo;s handling time and error rate.</li>
-            <li><strong>Data and integration:</strong> approved case files and versioned rules. Open: who owns the rules, data region, retention and access.</li>
-            <li><strong>Controls:</strong> people review every flag and uncertain case. Open: reviewer capacity and acceptance criteria.</li>
-            <li><strong>Next decision:</strong> compare the three reading options to see whether a model is needed.</li>
+        <ul class="cards two" role="list">
+            <li><i class="fas fa-bullseye" aria-hidden="true"></i><strong>Outcome:</strong> flag missing documents for intake staff. Open: today&rsquo;s handling time and error rate.</li>
+            <li><i class="fas fa-database" aria-hidden="true"></i><strong>Data and integration:</strong> approved case files and versioned rules. Open: who owns the rules, data region, retention and access.</li>
+            <li><i class="fas fa-shield-halved" aria-hidden="true"></i><strong>Controls:</strong> people review every flag and uncertain case. Open: reviewer capacity and acceptance criteria.</li>
+            <li><i class="fas fa-arrow-right" aria-hidden="true"></i><strong>Next decision:</strong> compare the three reading options to see whether a model is needed.</li>
         </ul>
 
         <span class="anchor" id="delivery"></span>
@@ -821,7 +844,12 @@
 
         <h2 id="validate"><span class="gradient-text">6. Why &ldquo;Cheaper&rdquo; Models Can Cost More</span></h2>
 
-        <p><a href="https://rotascale.com/blog/agents-vs-workflows-decision-framework/" target="_blank" rel="noopener">Rotascale&rsquo;s comparison</a> puts invoice processing at roughly $0.001 per task for a fixed workflow and $0.05 for an agent.</p>
+        <p><a href="https://rotascale.com/blog/agents-vs-workflows-decision-framework/" target="_blank" rel="noopener">Rotascale&rsquo;s comparison</a> puts a number on the gap for invoice processing, per task:</p>
+
+        <div class="pair" role="group" aria-label="Cost per invoice task">
+            <div class="box sw"><i class="fas fa-gear" aria-hidden="true"></i><div><strong>$0.001</strong>Fixed workflow</div></div>
+            <div class="box ai"><i class="fas fa-robot" aria-hidden="true"></i><div><strong>$0.05</strong>Agent</div></div>
+        </div>
 
         <span class="anchor" id="cost"></span>
 
@@ -857,18 +885,14 @@
 
         <p>An early estimate is fine if its assumptions sit beside it. A binding price needs evidence.</p>
 
-        <figure class="tree">
-            <p class="tree-title">Diagram 3: From request to binding price</p>
+        <figure class="flow">
+            <figcaption>Diagram 3: From request to binding price</figcaption>
             <ol role="list">
-                <li><div class="node">Choose the simplest pattern.</div></li>
-                <li><div class="down">&darr;</div></li>
-                <li><div class="node">Write the one-page blueprint.</div></li>
-                <li><div class="down">&darr;</div></li>
-                <li><div class="node q">Test it. Is it right, can people keep up, do the controls work, does it hold up?</div><div class="side"><span class="lab">No &rarr;</span> Reframe or stop.</div></li>
-                <li><div class="down">Yes &darr;</div></li>
-                <li><div class="node q">Are all six release gates met?</div><div class="side"><span class="lab">No &rarr;</span> Give an estimate with stated assumptions.</div></li>
-                <li><div class="down">Yes &darr;</div></li>
-                <li><div class="node end">Quote a binding price.</div></li>
+                <li><div class="box sw"><i class="fas fa-compass" aria-hidden="true"></i><div><span class="who">Step 1</span>Choose the simplest pattern.</div></div></li>
+                <li><div class="box sw"><i class="fas fa-file-lines" aria-hidden="true"></i><div><span class="who">Step 2</span>Write the one-page blueprint.</div></div></li>
+                <li><div class="box sw"><i class="fas fa-flask" aria-hidden="true"></i><div><span class="who">Step 3: test it</span>Is it right, can people keep up, do the controls work, does it hold up?</div></div><div class="branch"><span class="lab">No</span><div class="box stop"><i class="fas fa-rotate-left" aria-hidden="true"></i><div><span class="who">Stop</span>Reframe or stop.</div></div></div></li>
+                <li><span class="came">Yes</span><div class="box person"><i class="fas fa-clipboard-check" aria-hidden="true"></i><div><span class="who">Step 4</span>Are all six release gates met?</div></div><div class="branch"><span class="lab">No</span><div class="box person"><i class="fas fa-scale-balanced" aria-hidden="true"></i><div><span class="who">Estimate</span>State the assumptions beside it.</div></div></div></li>
+                <li><span class="came">Yes</span><div class="box done"><i class="fas fa-circle-check" aria-hidden="true"></i><div><span class="who">Price</span>Quote a binding price.</div></div></li>
             </ol>
         </figure>
 
@@ -1017,7 +1041,7 @@
                     if (node.nodeType === Node.TEXT_NODE) {
                         const parent = node.parentNode;
                         if (parent && parent.nodeName !== 'SCRIPT' && parent.nodeName !== 'STYLE' && parent.className !== 'eli5-term') {
-                            if (parent.closest && parent.closest('h1, h2, h3, h4, h5, h6, a, pre, code, figure, .lead')) {
+                            if (parent.closest && parent.closest('h1, h2, h3, h4, h5, h6, a, pre, code, figure, .lead, .cards, .pair')) {
                                 return;
                             }
                             const newHTML = node.nodeValue.replace(termsRegex, match => {
