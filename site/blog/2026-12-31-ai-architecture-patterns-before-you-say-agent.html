@@ -692,6 +692,14 @@
             <li><strong>The pricier model can be the cheaper choice.</strong> In my illustrative figures, each accepted case costs $2.17 instead of $3.79.</li>
         </ul>
 
+        <p>Three words used below:</p>
+
+        <ul>
+            <li><strong>Pattern:</strong> the general shape of a solution.</li>
+            <li><strong>Blueprint:</strong> how that shape fits one client&rsquo;s work, including what you don&rsquo;t know yet.</li>
+            <li><strong>Design:</strong> how you&rsquo;ll build and run it, once tests support it.</li>
+        </ul>
+
         <h2 id="three-steps"><span class="gradient-text">1. Don&rsquo;t Jump From Request to Price</span></h2>
 
         <p>It&rsquo;s tempting to go straight to products and price. Make three decisions first.</p>
@@ -758,20 +766,9 @@
         <p>These questions set how much freedom the system gets. Patterns describe the work it does. The insurer combines three:</p>
 
         <ul>
-            <li><strong>Structured extraction and transformation</strong> turns documents into fields that rules can check. Test accuracy and missing fields.</li>
-            <li><strong>Human review</strong> puts a person in charge of every flag. Define the reviewer, the trigger and the fallback.</li>
-            <li><strong>Enterprise integration</strong> connects the workflow to the intake application. Check identity, permissions and recovery.</li>
-        </ul>
-
-        <p>Add the other six only when the work needs them:</p>
-
-        <ul>
-            <li><strong>Retrieval-grounded generation (RAG):</strong> when answers must come from approved sources. Check freshness and access.</li>
-            <li><strong>Ranking and reranking:</strong> when search returns the right material in the wrong order. It can&rsquo;t fix broken access controls or guarantee facts.</li>
-            <li><strong>Agentic orchestration:</strong> when the next step can&rsquo;t be known in advance. Rule out a fixed workflow first.</li>
-            <li><strong>Multimodal processing:</strong> when images or layouts carry meaning. It could help the insurer read scans, but isn&rsquo;t required. Test unclear images.</li>
-            <li><strong>Voice and real-time interaction:</strong> when people must speak or work hands-free. Check delay, consent, accessibility and speech errors.</li>
-            <li><strong>Hybrid architecture:</strong> when several patterns serve one outcome, as here. It combines patterns without adding autonomy. Justify each addition.</li>
+            <li><strong>Structured extraction and transformation</strong> turns documents into fields that rules can check. Test accuracy and missing fields. Skip it when the source system already provides the fields.</li>
+            <li><strong>Human review</strong> puts a person in charge of every flag. Define the reviewer, the trigger and the fallback. Don&rsquo;t rely on it when reviewers can&rsquo;t keep up.</li>
+            <li><strong>Enterprise integration</strong> connects the workflow to the intake application. Check identity, permissions and recovery. Don&rsquo;t build it before test files show the workflow is useful.</li>
         </ul>
 
         <h2 id="the-ask"><span class="gradient-text">3. See the Insurer&rsquo;s Solution Work</span></h2>
@@ -817,7 +814,7 @@
         <p><strong>The most useful part is what you don&rsquo;t know yet.</strong> This is the insurer&rsquo;s draft, with the open questions marked. They come before any product choice.</p>
 
         <dl class="record">
-            <div><dt>Business outcome and workflow</dt><dd><ul><li>Flag missing documents for intake staff.</li><li>Fixed workflow with AI steps, compared with rules-only.</li><li><strong>Open:</strong> today&rsquo;s handling time and error rate.</li></ul></dd></div>
+            <div><dt>Business outcome and workflow</dt><dd><ul><li>Flag missing documents for intake staff.</li><li>Fixed workflow with AI steps, compared with rules-only.</li><li><strong>Open:</strong> today&rsquo;s handling time and error rate. Time real cases and count the repeat work.</li></ul></dd></div>
             <div><dt>Data, runtime and integration</dt><dd><ul><li>Approved case files, checked against versioned document rules.</li><li>No core policy-system updates or automated customer contact.</li><li><strong>Open:</strong> who owns the rules and keeps them current.</li><li><strong>Open:</strong> data region, retention and access.</li><li><strong>Open:</strong> who runs it, and which systems it may read or write.</li></ul></dd></div>
             <div><dt>Controls and evaluation</dt><dd><ul><li>People review every flag, every uncertain case and a sample of the rest.</li><li><strong>Open:</strong> reviewer capacity and acceptance criteria.</li></ul></dd></div>
             <div><dt>Risks, assumptions and next decision</dt><dd><ul><li>Assumes authorized, representative test cases are available.</li><li>Next: decide how to read the documents, and whether a model is needed.</li></ul></dd></div>
@@ -850,12 +847,6 @@
 
         <p>These are candidates, not a design. Check regions, data rules and price first. Choosing a service doesn&rsquo;t make a design compliant.</p>
 
-        <h3 id="deal-breakers">One line in the docs can rule out an option</h3>
-
-        <p>As of December 31, 2026, OpenAI&rsquo;s documentation says its Agents API supports data residency only in the United States. It doesn&rsquo;t support Zero Data Retention, even with a self-hosted sandbox (<a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener">OpenAI docs</a>).</p>
-
-        <p>That limit belongs to one API. Check OpenAI&rsquo;s other APIs and Azure services separately.</p>
-
         <h2 id="validate"><span class="gradient-text">5. The Cheaper Model Can Cost More</span></h2>
 
         <p id="cost"><strong>Option B&rsquo;s processing costs three times as much, yet each accepted case costs about 43% less.</strong> These figures are hypothetical, for the same 200 cases.</p>
@@ -879,7 +870,7 @@
 
         <p>People spend less time checking Option B, and more of its results are accepted. <strong>Cost per accepted result = total in-scope cost &divide; number of accepted results.</strong></p>
 
-        <p>These aren&rsquo;t measured savings or real model prices. A full estimate also covers infrastructure, integration, tools, rework, support and exception handling. Compare it with what manual processing costs today.</p>
+        <p>These aren&rsquo;t measured savings or real model prices. A full estimate also covers infrastructure, integration, tools, rework, support and exception handling. Compare it with what manual processing costs today. You can try your own figures in my <a href="https://fde.upendrakumar.com/resources/calculator/" target="_blank" rel="noopener">cost-per-task calculator</a>.</p>
 
         <h3 id="human-review">Four questions to test</h3>
 
@@ -932,6 +923,12 @@
             </table>
         </div>
 
+        <h3 id="sample-test">A small test of my own</h3>
+
+        <p>I built a <a href="https://fde.upendrakumar.com/example/" target="_blank" rel="noopener">sample support assistant</a> that runs on invented data, with no AI model. It handled 8 of 10 test cases as expected. One miss involved a sensitive request, so the release gate stayed closed.</p>
+
+        <p><strong>After testing, decide: proceed, reframe or stop.</strong> A good average doesn&rsquo;t excuse a serious failure.</p>
+
         <p><strong>Try it this week.</strong> Take an AI opportunity from your pipeline and complete the blueprint. Give each material unknown an owner, the evidence it needs and a decision it could change.</p>
 
         <p class="rule" id="closing">Do not add an agent because it sounds advanced. Add autonomy when the business workflow requires it and the evidence supports it.</p>
@@ -940,7 +937,6 @@
 
         <ul>
             <li><a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Microsoft Azure Architecture Center: AI agent orchestration patterns</a></li>
-            <li><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener">OpenAI: Agents API overview and data controls</a></li>
             <li><a href="https://openai.com/index/wayfair/" target="_blank" rel="noopener">OpenAI: Wayfair customer story</a> (vendor-published, September 25, 2026)</li>
             <li>From me: the <a href="2026-10-27-ai-presales-playbook-from-interest-to-next-step.html">AI pre-sales playbook</a> and <a href="https://fde.upendrakumar.com/" target="_blank" rel="noopener">Roadmap to FDE</a></li>
         </ul>
