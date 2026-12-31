@@ -1,11 +1,11 @@
-# Promo pack: Choose the AI Pattern Before the Blueprint
+# Promo pack: Make the AI Agent Earn Its Place
 
 Post URL: https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html
 
 ## Beehiiv newsletter draft
 
 ```text
-Subject: Choose the AI pattern before the blueprint
+Subject: Make the AI agent earn its place
 
 Team,
 
