@@ -5,11 +5,12 @@ Refactored for L67 Architect Standards: Multi-Agent Coordinator/Worker pattern u
 """
 
 import os
+import secrets
 import logging
 from contextlib import asynccontextmanager
 from typing import Dict, Any, List
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -125,7 +126,7 @@ app.add_middleware(
     allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["GET", "POST"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_headers=["Authorization", "Content-Type", "X-API-Key"],
 )
 
 # ==========================================
@@ -140,11 +141,17 @@ async def health_check() -> Dict[str, str]:
         "foundry_connected": str(state.project_client is not None)
     }
 
-@app.post("/agents/invoke", response_model=AgentResponse)
+def require_api_key(x_api_key: str = Header(default="")) -> None:
+    """Refuse every call unless API_KEY is set and the caller sends it."""
+    expected = os.environ.get("API_KEY", "")
+    if not expected or not secrets.compare_digest(x_api_key.encode(), expected.encode()):
+        raise HTTPException(status_code=401, detail="Missing or invalid API key.")
+
+@app.post("/agents/invoke", response_model=AgentResponse, dependencies=[Depends(require_api_key)])
 async def invoke_agent(request: AgentRequest) -> AgentResponse:
     """Invoke an agent (Coordinator or Worker) on a new thread."""
     if not state.project_client:
-        return ErrorResponse(error_code="SVC_001", message="Azure AI Project Client not initialized.")
+        raise HTTPException(status_code=503, detail={"error_code": "SVC_001", "message": "Azure AI Project Client not initialized."})
         
     try:
         # Determine target agent
@@ -192,7 +199,7 @@ async def invoke_agent(request: AgentRequest) -> AgentResponse:
     except Exception as e:
         # [CIO REMEDIATION]: Sanitized Error handling (no stack traces)
         logger.error(f"Internal Orchestration Error: {e}")
-        return ErrorResponse(error_code="SVC_500", message="An internal orchestration error occurred.")
+        raise HTTPException(status_code=500, detail={"error_code": "SVC_500", "message": "An internal orchestration error occurred."})
 
 @app.get("/")
 async def root() -> Dict[str, str]:

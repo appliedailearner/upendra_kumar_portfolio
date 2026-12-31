@@ -68,3 +68,7 @@ The current local baseline is considered healthy when:
 The deployment scripts and Bicep are still part of the repo evolution. Treat Azure deployment here as a baseline for iteration, not as a finished production landing zone.
 
 Use [DEPLOYMENT-GUIDE.md](./DEPLOYMENT-GUIDE.md) only after reading the repo-level architecture docs.
+
+## Calling the agent service
+
+Set `API_KEY` on the service and send it in the `X-API-Key` header. Without it, `/agents/invoke` refuses every call. For production, put Microsoft Entra ID sign-in in front instead.

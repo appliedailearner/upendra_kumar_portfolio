@@ -8,11 +8,11 @@ personal portfolio, blog, and architecture-deck site of Upendra Kumar.
 | Path | What lives here |
 |------|-----------------|
 | **`site/`** | **The deployable website.** Everything under here — and only this — is published. `index.html`, `blog/`, `pages/`, `presentations/`, `css/`, `js/`, `images/`, `assets/`, `docs/`, `toolkits/`, plus `CNAME`, `robots.txt`, `sitemap.xml`, `feed.xml`, `status.json`. |
-| `career/` | Résumé, executive bio, one-pagers, LinkedIn assets, career-planning notes, job tracker. |
+| `career/` | Résumé, executive bio, one-pagers, LinkedIn assets, career-planning notes, job tracker. Local only, ignored by git. |
 | `tools/` | Automation. `content/` — blog/deck/infographic generators and prompts; `media/` — image conversion & optimization; `deploy/` — Azure/analytics deploy scripts; `qa/` — link/UI test scripts; `scripts/` — diagram & misc generators. |
 | `project-docs/` | Project documentation, design-decision notes, deployment/DNS guides, status reports. |
 | `labs/` | Standalone Azure lab / demo projects and git submodules referenced from the site's project write-ups. Not part of the published site. |
-| `archive/` | Regenerable or stale artifacts kept for reference — Lighthouse reports, old screenshots, backups, scratch notes. Safe to prune. |
+| `private/` | Local only, ignored by git. |
 
 ## Build & deploy
 

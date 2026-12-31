@@ -68,7 +68,7 @@ $publishRules = @(
     @{
         Path = "images"
         Recurse = $true
-        Extensions = @(".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".ico", ".mp4", ".webm")
+        Extensions = @(".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".ico", ".mp4", ".webm", ".drawio")
     },
     @{
         Path = "js"
@@ -84,6 +84,11 @@ $publishRules = @(
         Path = "presentations"
         Recurse = $true
         Extensions = @(".html")
+    },
+    @{
+        Path = "toolkits"
+        Recurse = $true
+        Extensions = @(".zip", ".csv", ".md", ".tf", ".xml", ".png", ".svg", ".example")
     },
     @{
         Path = "Azure HA DR"
@@ -177,41 +182,30 @@ if ($DryRun) {
     exit 0
 }
 
-Write-Host "Uploading assets (images, css, js, downloads)..." -ForegroundColor Cyan
-az storage blob upload-batch `
-    --account-name $StorageAccount `
-    --destination $Container `
-    --source $tempDir `
-    --pattern "*" `
-    --content-cache-control "public, max-age=31536000" `
-    --overwrite
-
-Write-Host "Uploading HTML files..." -ForegroundColor Cyan
-az storage blob upload-batch `
-    --account-name $StorageAccount `
-    --destination $Container `
-    --source $tempDir `
-    --pattern "*.html" `
-    --content-cache-control "public, max-age=3600" `
-    --overwrite
-
-Write-Host "Uploading PDF files with correct headers..." -ForegroundColor Cyan
-az storage blob upload-batch `
-    --account-name $StorageAccount `
-    --destination $Container `
-    --source $tempDir `
-    --pattern "*.pdf" `
-    --content-type "application/pdf" `
-    --content-cache-control "public, max-age=31536000" `
-    --overwrite
-
-if ($LASTEXITCODE -eq 0) {
-    Write-Host "Success!" -ForegroundColor Green
-    Write-Host "URL: https://$StorageAccount.z29.web.core.windows.net/"
+function Send-Files {
+    param([string]$Pattern, [int]$MaxAge, [string[]]$Extra = @())
+    Write-Host "Uploading $Pattern ..." -ForegroundColor Cyan
+    az storage blob upload-batch `
+        --account-name $StorageAccount `
+        --destination $Container `
+        --source $tempDir `
+        --pattern $Pattern `
+        --content-cache-control "public, max-age=$MaxAge" `
+        --overwrite @Extra
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Failed uploading $Pattern" -ForegroundColor Red
+        exit $LASTEXITCODE
+    }
 }
-else {
-    Write-Host "Failed!" -ForegroundColor Red
-    exit $LASTEXITCODE
-}
+
+# Later patterns override the long cache set by the first upload.
+Send-Files "*" 31536000
+Send-Files "*.html" 3600
+Send-Files "*.js" 3600
+Send-Files "*.css" 3600
+Send-Files "*.pdf" 31536000 @("--content-type", "application/pdf")
+
+Write-Host "Success!" -ForegroundColor Green
+Write-Host "URL: https://$StorageAccount.z29.web.core.windows.net/"
 
 Remove-Item -LiteralPath $tempDir -Recurse -Force -ErrorAction SilentlyContinue
