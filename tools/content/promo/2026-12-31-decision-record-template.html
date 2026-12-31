@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Source of site/assets/downloads/AI_Pattern_Decision_Record.pdf. Print to one A4 page. -->
+<html lang="en"><head><meta charset="utf-8"><title>AI Pattern Decision Record</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12mm 14mm 9mm; width: 210mm; height: 296mm; font: 9.5pt/1.35 Arial, sans-serif; color: #0f172a; display: flex; flex-direction: column; }
+h1 { font-size: 19pt; margin: 0 0 1mm; }
+.sub { color: #475569; margin: 0 0 3mm; }
+h2 { font-size: 10pt; color: #1d4ed8; margin: 3mm 0 1.2mm; }
+.row { display: grid; gap: 3mm; flex: 1; }
+.two { grid-template-columns: 1fr 1fr; } .three { grid-template-columns: 2fr 1fr 1fr; flex: none; }
+.box { border: 1px solid #cbd5e1; border-radius: 2mm; padding: 2mm 3mm; }
+.box b { display: block; } .box span { color: #475569; font-size: 8.5pt; }
+.three .box { height: 13mm; }
+table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #cbd5e1; padding: 1.3mm 2.5mm; text-align: left; } th { background: #e2e8f0; }
+td:not(:first-child) { width: 36%; } td + td + td { width: 20%; }
+.cost { border: 1px solid #cbd5e1; border-radius: 2mm; padding: 2.5mm 3mm; }
+.rule { margin: 3mm 0 0; padding: 2mm 3mm; background: #eff6ff; border-left: 1mm solid #1d4ed8; font-weight: 700; }
+footer { margin-top: 2mm; color: #475569; font-size: 8pt; }
+</style></head><body>
+<h1>AI Pattern Decision Record</h1>
+<p class="sub">Fill this in before the high-level design and before the estimate. If a line is unknown, write &ldquo;open&rdquo; and name an owner.</p>
+<div class="row three"><div class="box"><b>Use case</b></div><div class="box"><b>Baseline today</b><span>Measured?</span></div><div class="box"><b>Owner and date</b></div></div>
+<h2>1. The decision</h2>
+<div class="box" style="flex:1"><b>Pattern chosen</b><span>Rules, one model call, model with approved sources, one agent, or several agents</span></div>
+<div class="row two" style="margin-top:3mm"><div class="box"><b>Simpler option rejected</b><span>Why is it not enough? Is that proved or assumed?</span></div><div class="box"><b>Bigger option rejected</b><span>What would it add that we do not need yet?</span></div></div>
+<h2>2. Deal-breakers</h2>
+<table><tr><th>Question</th><th>Answer</th><th>Confirmed by</th></tr>
+<tr><td>Where may data be stored and processed?</td><td></td><td></td></tr>
+<tr><td>How long may a provider keep it?</td><td></td><td></td></tr>
+<tr><td>Whose account does it run as?</td><td></td><td></td></tr>
+<tr><td>Does the contract cover this feature?</td><td></td><td></td></tr></table>
+<h2>3. Control</h2>
+<div class="row two"><div class="box"><b>Limits</b><span>What may it read, change or send? What is off limits?</span></div><div class="box"><b>Who decides</b><span>Reviewer, trigger, checks, fallback, if nobody answers, record</span></div></div>
+<h2>4. Cost and scope</h2>
+<div class="cost">(running cost ________ + checking cost ________) &divide; good results ________ = <b>cost per good result ________</b></div>
+<div class="row two" style="margin-top:3mm"><div class="box"><b>What the price covers</b></div><div class="box"><b>What the price leaves out</b></div></div>
+<h2>5. Doubt</h2>
+<div class="row two"><div class="box"><b>Still open</b><span>Item, owner, date</span></div><div class="box"><b>What would reverse this decision</b><span>Name the evidence. If nothing could, it is a preference.</span></div></div>
+<p class="rule">No agent in the estimate until someone names the step we can&rsquo;t write down in advance.</p>
+<footer>Upendra Kumar &middot; Worked example: portfolio.upendrakumar.com/blog.html</footer>
+</body></html>

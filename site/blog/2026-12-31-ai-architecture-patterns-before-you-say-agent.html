@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="An AI agent is a cost you should have to justify. A one-page decision record, completed for an insurance case, with a free blank template.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html">
+    <meta property="og:title" content="Before You Say “Agent,” Write This One Page">
+    <meta property="og:description"
+        content="An AI agent is a cost you should have to justify. A one-page decision record, completed for an insurance case, with a free blank template.">
+    <meta property="og:image" content="https://portfolio.upendrakumar.com/images/blog/2026-12-31-ai-architecture-patterns-og.webp">
+    <meta property="og:site_name" content="Upendra Kumar | Cloud Strategy & Architecture">
+    <meta property="article:author" content="Upendra Kumar">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html">
+    <meta property="twitter:title" content="Before You Say “Agent,” Write This One Page">
+    <meta property="twitter:description"
+        content="An AI agent is a cost you should have to justify. A one-page decision record, completed for an insurance case, with a free blank template.">
+    <meta property="twitter:image" content="https://portfolio.upendrakumar.com/images/blog/2026-12-31-ai-architecture-patterns-og.webp">
+
+    <title>Before You Say “Agent,” Write This One Page | Upendra Kumar</title>
+    <link rel="canonical" href="https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html">
+
+    <link rel="stylesheet" href="../css/style.css?v=49">
+    <link rel="stylesheet" href="../css/premium.css?v=58">
+    <link rel="stylesheet" href="../css/dropdown.css?v=58">
+
+    <!-- Performance: Critical Asset Preloading -->
+    <link rel="preload" href="../css/style.css?v=49" as="style">
+    <link rel="preload" href="../js/navbar-component.js" as="script">
+    <link rel="preload" href="../js/main.js" as="script">
+
+    <!-- JSON-LD Article Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Before You Say “Agent,” Write This One Page",
+      "image": "https://portfolio.upendrakumar.com/images/blog/2026-12-31-ai-architecture-patterns-og.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Upendra Kumar",
+        "url": "https://portfolio.upendrakumar.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Upendra Kumar",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://portfolio.upendrakumar.com/favicon.ico"
+        }
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "description": "An AI agent is a cost you should have to justify. A one-page decision record, completed for an insurance case, with a free blank template.",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What if the customer insists on an agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agree on the goal, then ask which step can’t be written down in advance. If they can name one, scope the agent to that step. If they can’t, offer version one without it, and write down what would trigger version two."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who should own the decision record?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One named person on the solution side, with a business owner who agrees to it. Security, delivery and commercial leads should each be able to challenge a line before the price goes out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this slow a pursuit down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It moves a few hard questions earlier. You can draft the page in one working session. The open lines show what still needs an answer before you commit to a price."
+      }
+    }
+  ]
+}
+    </script>
+
+    <style>
+        .nav-logo-uk {
+            background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%) !important;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+            border-radius: 8px !important;
+        }
+
+        /* Blog Post Specific Styles */
+        
+        /* Glassmorphism Engine & Analyst Cards */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.6);
+        }
+
+        /* Smart Glossary Tooltips */
+        .eli5-term {
+            border-bottom: 2px dashed #a855f7;
+            cursor: help;
+            position: relative;
+            font-weight: 600;
+            color: #c084fc;
+            -webkit-text-fill-color: initial;
+        }
+        .eli5-term::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            color: #f8fafc;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            white-space: normal;
+            min-width: 200px;
+            max-width: 300px;
+            text-align: left;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            pointer-events: none;
+            line-height: 1.4;
+            -webkit-text-fill-color: initial;
+        }
+        .eli5-term::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-2px);
+            border-width: 8px;
+            border-style: solid;
+            border-color: rgba(168, 85, 247, 0.4) transparent transparent transparent;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            pointer-events: none;
+        }
+        .eli5-term:hover::after,
+        .eli5-term:hover::before {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        /* Hidden tooltips must take no layout space (min-width 200px widened the page on phones).
+           premium.css also enforces this site-wide. */
+        .eli5-term::after,
+        .eli5-term::before {
+            display: none;
+        }
+        .eli5-term:hover::after,
+        .eli5-term:hover::before {
+            display: block;
+        }
+        .eli5-term::after {
+            max-width: min(300px, 80vw);
+        }
+
+        /* Sticky Table of Contents */
+        .toc-container {
+            position: sticky;
+            top: 100px;
+            width: 250px;
+            float: left;
+            margin-left: -280px;
+            padding: 1.5rem;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        .toc-container h4 {
+            font-family: 'Outfit', sans-serif;
+            color: #38bdf8;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .toc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .toc-list li {
+            margin-bottom: 0.75rem;
+        }
+        .toc-link {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            padding-left: 0.5rem;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+            line-height: 1.4;
+        }
+        .toc-link:hover {
+            color: #e2e8f0;
+            border-left-color: #a855f7;
+        }
+        .toc-link.active {
+            color: #60a5fa;
+            font-weight: 600;
+            border-left: 3px solid #60a5fa;
+        }
+        @media (max-width: 1200px) {
+            .toc-container {
+                display: none;
+            }
+        }
+        .blog-post-hero {
+            padding: 120px 0 60px;
+            background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.15), transparent 60%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .blog-post-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        /* ---- Readability standards (PDCA 2026-09) ---- */
+        /* Type scale: body 1.1rem, compact 0.95rem, caption 0.85rem */
+        .blog-post-content p,
+        .blog-post-content li {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        .blog-post-content .mini-card p,
+        .blog-post-content .glass-card p,
+        .blog-post-content .table-scroll td,
+        .blog-post-content .step-list li {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .blog-post-content .caption {
+            font-size: 0.85rem;
+            line-height: 1.55;
+            color: #94a3b8;
+        }
+        .blog-post-content h2,
+        .blog-post-content h3 {
+            text-wrap: balance;
+        }
+
+        /* Executive summary rows (Phase 1, Step 11) */
+        .exec-rows { display: flex; flex-direction: column; gap: 1rem; }
+        .exec-row {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 1.25rem;
+            align-items: start;
+            padding: 1.5rem 1.75rem;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.4));
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+        }
+        .exec-row .exec-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: color-mix(in srgb, var(--accent) 12%, transparent);
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .exec-row h4 { margin: 0 0 0.4rem; font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: var(--accent-text); }
+        .exec-row p { margin: 0; color: #cbd5e1; }
+
+        /* Numbered stage cards: <ol class="step-list"> */
+        .step-list { list-style: none; padding: 0 !important; counter-reset: step; display: flex; flex-direction: column; gap: 0.75rem; }
+        .step-list li {
+            counter-increment: step;
+            position: relative;
+            margin: 0 !important;
+            padding: 1rem 1.25rem 1rem 3.5rem;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            border-radius: 12px;
+        }
+        .step-list li::before {
+            content: counter(step);
+            position: absolute;
+            left: 1.1rem;
+            top: 1rem;
+            width: 1.6rem;
+            height: 1.6rem;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.15);
+            color: #7dd3fc;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .step-list li strong { display: block; color: #f8fafc; margin-bottom: 0.2rem; }
+
+        @media (max-width: 768px) {
+            .exec-row { grid-template-columns: 1fr; gap: 0.75rem; padding: 1.25rem; }
+
+            /* Tables: <div class="table-scroll stack-table">, every <td data-label="..."> — one card per row */
+            .stack-table table,
+            .stack-table tbody,
+            .stack-table tr,
+            .stack-table td { display: block; width: 100%; min-width: 0 !important; }
+            .stack-table thead { display: none; }
+            .stack-table tr { padding: 1rem 1.1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+            .stack-table td { padding: 0.2rem 0 !important; border: none !important; }
+            .stack-table td::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #7dd3fc;
+                margin-top: 0.5rem;
+            }
+            .stack-table td:first-child::before { display: none; }
+            .stack-table td:first-child { font-weight: 700; color: #f8fafc; }
+        }
+
+        .blog-post-content h2 {
+            color: var(--text-main);
+            font-size: 2rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .blog-post-content h3 {
+            color: #e2e8f0;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-post-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-post-content ul,
+        .blog-post-content ol {
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .blog-post-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-post-content code {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .blog-post-content pre {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-left: 4px solid #0ea5e9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        .blog-post-content pre code {
+            background: none;
+            padding: 0;
+        }
+
+        .blog-post-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .blog-post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .blog-tag {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle;
+            user-select: none;
+            border: 1px solid transparent;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            border-radius: 0.25rem;
+            transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            color: #fff;
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+        
+        .btn-outline {
+            color: #60a5fa;
+            background-color: transparent;
+            border-color: #3b82f6;
+        }
+        
+        .btn-outline:hover {
+            color: #fff;
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+    
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            margin: 2rem 0;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.15);
+        }
+
+        .table-scroll table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 640px;
+            font-size: 0.95rem;
+        }
+
+        .table-scroll th,
+        .table-scroll td {
+            text-align: left;
+            padding: 0.9rem 1.1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            vertical-align: top;
+        }
+
+        .table-scroll thead th {
+            background: rgba(56, 189, 248, 0.08);
+            color: #e2e8f0;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .table-scroll tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-scroll td:first-child {
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        /* ---- This post ---- */
+        .blog-post-content p a, .blog-post-content li a:not(.toc-link) { color: #60a5fa; }
+        .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; }
+        .flow-step { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(148, 163, 184, 0.25); border-top: 4px solid var(--c, #38bdf8); border-radius: 12px; padding: 1.1rem; font-size: 0.95rem; line-height: 1.5; color: #cbd5e1; min-width: 0; }
+        .flow-step > * { display: block; }
+        .flow-step span { font-size: 0.85rem; font-weight: 700; color: var(--c, #7dd3fc); }
+        .flow-step { position: relative; padding: 0.9rem 0.8rem; }
+        .flow-step strong { color: #f8fafc; margin-top: 0.25rem; }
+        .flow-step.person { --c: #fbbf24; }
+        .flow-step:not(:last-child)::after { content: "\2192"; position: absolute; right: -1.25rem; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 1.1rem; }
+        .record { margin: 2rem 0; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px; overflow: hidden; background: #0f172a; font-size: 0.95rem; line-height: 1.6; }
+        .record > div { display: grid; grid-template-columns: 190px 1fr; gap: 1.25rem; padding: 1rem 1.5rem; }
+        .record > div + div { border-top: 1px solid rgba(148, 163, 184, 0.2); }
+        .record dt { color: #7dd3fc; font-weight: 700; }
+        .record dd { margin: 0; color: #cbd5e1; }
+        .record dd strong { color: #f8fafc; }
+        .checklist-container { display: block !important; background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 12px; padding: 1.5rem; margin: 2rem 0; }
+        .checklist-item { display: flex; align-items: flex-start; gap: 1rem; padding: 0.6rem 0; line-height: 1.6; cursor: pointer; }
+        .checklist-item input { flex: 0 0 auto; width: 1.2rem; height: 1.2rem; margin-top: 0.3rem; }
+        .faq-item { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 12px; margin-bottom: 0.9rem; }
+        .faq-item summary { cursor: pointer; padding: 1rem 1.25rem; color: #f8fafc; font-weight: 700; }
+        .faq-body { padding: 0 1.25rem 1rem; }
+        .faq-body p { margin: 0 0 0.6rem; }
+        @media (max-width: 768px) {
+            .flow { grid-template-columns: 1fr; }
+            .record > div { grid-template-columns: 1fr; gap: 0.25rem; }
+            .flow-step:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -1.5rem; transform: translateX(-50%); }
+            .blog-post-meta { flex-wrap: wrap; gap: 1rem; }
+            .blog-post-content .lead { font-size: 1.2rem !important; padding-left: 1rem !important; }
+        }
+    </style>
+
+    <!-- Performance: Preconnect to Font & Script Servers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <!-- Typography + icons: loaded non-render-blocking, swapped to stylesheet on load -->
+    <link rel="preload" as="style"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
+          onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"
+          onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+              integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+              crossorigin="anonymous" referrerpolicy="no-referrer">
+    </noscript>
+    <!-- Azure App Insights SDK (RUM) -->
+    <script type="text/javascript">
+        !function (T, l, y) {
+            var S = T.location, k = "script", D = "connectionString", C = "ingestionendpoint", I = "disableExceptionTracking";
+            var _ = y.url || "https://js.monitor.azure.com/scripts/b/ai.2.min.js";
+            if (y[D]) {
+                var T = T.appInsights || (T.appInsights = {});
+                T.loadAppInsights = function () {
+                    var p = { config: y }; T.initialize = !0; T._tags = [];
+                    T.addTelemetryInitializer = function (f) { T._tags.push(f); };
+                    var v = window.fetch;
+                    T.track = function (e) {
+                        (T._tags || []).forEach(function (f) { try { f(e); } catch (ex) { } });
+                        var i = p.config.endpointUrl || "https://dc.services.visualstudio.com/v2/track";
+                        v(i, { method: "POST", body: JSON.stringify(e), mode: "cors" }).catch(function () { });
+                    };
+                    T.trackEvent = function (d) { T.track({ name: d.name || "Event", data: { baseData: d } }); };
+                    T.trackPageView = function (d) { T.track({ name: "PageView", data: { baseData: d } }); };
+                    T.trackException = function (d) { T.track({ name: "Exception", data: { baseData: d } }); };
+                }
+            }
+        }(window, document, {
+            connectionString: "InstrumentationKey=8fc596f2-bb91-49d7-8495-2ac1ecd30501;IngestionEndpoint=https://centralindia-0.in.liana.ice.azure.microsoft.com/",
+            endpointUrl: "https://centralindia-0.in.liana.ice.azure.microsoft.com/v2/track"
+        });
+    </script>
+    <script src="../js/observability.js?v=3" defer></script>
+</head>
+
+    <body class="dark-theme">
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="dynamic-nav"></nav>
+    <script src="../js/navbar-component.js" defer></script>
+
+    <!-- Blog Post Hero -->
+    <section class="blog-post-hero">
+        <div class="container" style="max-width: 1000px;">
+            <div style="margin-bottom: 2rem;">
+                <a href="../blog.html" style="color: #60a5fa; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    <i class="fas fa-arrow-left"></i> Back to Insights
+                </a>
+                <br>
+                <span style="display: inline-block; padding: 0.3rem 0.8rem; background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 4px; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">Value Architect Playbook</span>
+            </div>
+
+            <h1 style="font-family: 'Outfit', sans-serif; font-size: 3rem; line-height: 1.2; margin-bottom: 1.5rem; background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                Before You Say “Agent,” Write This One Page
+            </h1>
+
+            <div class="blog-post-meta">
+                <div><i class="fas fa-user"></i> Upendra Kumar</div>
+                <div><i class="fas fa-calendar"></i> December 31, 2026</div>
+                <div><i class="fas fa-clock"></i> 11 min read</div>
+            </div>
+
+            <div class="blog-post-tags">
+                <span class="blog-tag"><i class="fas fa-tag"></i> Agentic AI</span>
+                <span class="blog-tag"><i class="fas fa-tag"></i> Solution Architecture</span>
+                <span class="blog-tag"><i class="fas fa-tag"></i> Pre-Sales</span>
+                <span class="blog-tag"><i class="fas fa-tag"></i> Azure</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Post Content -->
+    <article class="blog-post-content">
+        <div class="toc-container">
+            <h4><i class="fas fa-list-ul" aria-hidden="true"></i> Contents</h4>
+            <ul class="toc-list">
+                <li><a href="#executive-impact" class="toc-link">Executive Impact Summary</a></li>
+                <li><a href="#the-ask" class="toc-link">An Insurer Asks</a></li>
+                <li><a href="#deal-cost" class="toc-link">The Deal</a></li>
+                <li><a href="#decision-record" class="toc-link">The One Page</a></li>
+                <li><a href="#ladder" class="toc-link">Choose the Pattern</a></li>
+                <li><a href="#deal-breakers" class="toc-link">Deal-Breakers</a></li>
+                <li><a href="#human-review" class="toc-link">Human Review</a></li>
+                <li><a href="#cost" class="toc-link">Cost per Good Result</a></li>
+                <li><a href="#when-agent" class="toc-link">When to Use an Agent</a></li>
+                <li><a href="#pressure-test" class="toc-link">Pressure Test</a></li>
+                <li><a href="#closing" class="toc-link">The Rule</a></li>
+                <li><a href="#quick-answers" class="toc-link">Questions Leaders Ask</a></li>
+                <li><a href="#sources" class="toc-link">Sources</a></li>
+            </ul>
+        </div>
+
+        <p class="lead" style="font-size: 1.45rem; color: #f8fafc; font-weight: 700; line-height: 1.45; margin-bottom: 1.5rem; border-left: 4px solid #38bdf8; padding-left: 1.5rem;">
+            An AI agent is a cost you should have to justify. Write down the simpler option you rejected, and why, before anyone draws the architecture.
+        </p>
+
+        <!-- Executive Impact Summary -->
+        <div style="margin-bottom: 4rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 id="executive-impact" style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 2.2rem; color: #f8fafc;">Executive Impact <span style="color: transparent; background: linear-gradient(90deg, #c084fc, #3b82f6); -webkit-background-clip: text; background-clip: text;">Summary</span></h2>
+            </div>
+            <div class="exec-rows">
+                <div class="exec-row" style="--accent: #f87171; --accent-text: #fca5a5;">
+                    <div class="exec-icon"><i class="fas fa-fire" aria-hidden="true"></i></div>
+                    <div>
+                        <h4>Why It Matters</h4>
+                        <p>The pattern drives the estimate, the security review and the support model. <strong>Change it after the price is agreed, and someone has to absorb the difference.</strong></p>
+                    </div>
+                </div>
+                <div class="exec-row" style="--accent: #60a5fa; --accent-text: #93c5fd;">
+                    <div class="exec-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></div>
+                    <div>
+                        <h4>What to Do</h4>
+                        <p>Fill in a one-page decision record before the high-level design. This post completes one for an insurer, and there is a blank copy to download.</p>
+                    </div>
+                </div>
+                <div class="exec-row" style="--accent: #34d399; --accent-text: #6ee7b7;">
+                    <div class="exec-icon"><i class="fas fa-chart-pie" aria-hidden="true"></i></div>
+                    <div>
+                        <h4>What You Get</h4>
+                        <p>Fewer late redesigns, and a cost figure you can defend: <strong>cost per good result, not the size of the model bill.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 id="the-ask"><span class="gradient-text">An Insurer Asks for an Agent</span></h2>
+
+        <p>Customer files arrive with documents missing. Staff open each file, work out what isn&rsquo;t there and ask the customer for it. The insurer wants an AI agent to take this over.</p>
+
+        <p>It is the example from <a href="2026-10-27-ai-presales-playbook-from-interest-to-next-step.html">my last post</a>, not a client. That post turned &ldquo;we need AI&rdquo; into a use case. This one deals with the next question: what are we going to build?</p>
+
+        <p>The easy move is to draw an agent in the middle of a diagram and price it. The better move is to ask whether version one needs an agent at all. <strong>Here, it doesn&rsquo;t.</strong></p>
+
+        <h2 id="deal-cost"><span class="gradient-text">What the Wrong Pattern Does to the Deal</span></h2>
+
+        <p>I work in pre-sales, so I see this choice through the estimate. A pattern looks like a technical detail. By the time you sign, it has become a set of commercial promises.</p>
+
+        <div class="table-scroll stack-table">
+            <table>
+                <thead><tr><th>Part of the deal</th><th>What an unneeded agent adds</th><th>Ask before you price</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Part of the deal">Estimate</td><td data-label="What it adds">More paths to build and test</td><td data-label="Ask before you price">Which step needs this effort?</td></tr>
+                    <tr><td data-label="Part of the deal">Security review</td><td data-label="What it adds">An identity that can act, and tools to approve</td><td data-label="Ask before you price">What may it change, and as whom?</td></tr>
+                    <tr><td data-label="Part of the deal">Contract scope</td><td data-label="What it adds">Behavior that is harder to write acceptance tests for</td><td data-label="Ask before you price">How will the customer sign this off?</td></tr>
+                    <tr><td data-label="Part of the deal">Support</td><td data-label="What it adds">Runs that stop halfway and need a person</td><td data-label="Ask before you price">Who picks up a failed run?</td></tr>
+                    <tr><td data-label="Part of the deal">Partner funding</td><td data-label="What it adds">A bigger scope to describe and then deliver</td><td data-label="Ask before you price">Does the request match what we will build?</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>None of this makes agents a bad idea. It makes them a choice that needs a reason, and the reason belongs in writing before the number does.</p>
+
+        <h2 id="decision-record"><span class="gradient-text">The One Page: A Completed Decision Record</span></h2>
+
+        <p>Architects have long kept decision records for databases and network designs. An AI pattern deserves the same. The record comes before the high-level design (HLD), so the design has something to answer to.</p>
+
+        <p>This is version one for the insurer. Some lines are still open, and the page says so.</p>
+
+        <dl class="record">
+            <div><dt>Baseline today</dt><dd>Not measured yet: minutes per file, and how many gaps staff miss.</dd></div>
+            <div><dt>Decision</dt><dd>Use a model to identify the documents in each file. Use plain rules to compare them with the required list.</dd></div>
+            <div><dt>Simpler option rejected</dt><dd>Rules only. Scans arrive mixed and unlabelled, so rules may not recognize them. <strong>This is still an assumption.</strong></dd></div>
+            <div><dt>Bigger option rejected</dt><dd>An agent. The steps are the same for every file, so there is no path to work out.</dd></div>
+            <div><dt>Deal-breakers</dt><dd>Not cleared yet: which region the files must stay in, and how long a provider may keep them.</dd></div>
+            <div><dt>Limits</dt><dd>Read only. No updates to the policy system, and no contact with the customer.</dd></div>
+            <div><dt>Who decides</dt><dd>The intake team confirms or corrects every flag.</dd></div>
+            <div><dt>What the price covers</dt><dd>One extraction step, one rules check and one review screen. Chasing customers is not included.</dd></div>
+            <div><dt>Still open</dt><dd>Who owns the required-document list.</dd></div>
+            <div><dt>What would reverse it</dt><dd>If rules alone catch the same gaps on a sample of past files, drop the model.</dd></div>
+        </dl>
+
+        <figure style="margin: 2rem 0;">
+            <div class="flow">
+                <div class="flow-step"><span>Starts with</span><strong>New customer file</strong></div>
+                <div class="flow-step"><span>Model</span><strong>Identify each document</strong></div>
+                <div class="flow-step"><span>Plain rules</span><strong>Compare with the required list</strong></div>
+                <div class="flow-step person"><span>Person</span><strong>Confirm or correct the flag</strong></div>
+                <div class="flow-step"><span>Ends with</span><strong>Request sent by the team</strong></div>
+            </div>
+            <figcaption class="caption" style="margin-top: 0.75rem; text-align: center;">Version one. The model reads, rules compare and a person decides.</figcaption>
+        </figure>
+
+        <p>The line I would defend hardest is the last one. <strong>If nothing could reverse the decision, it was a preference.</strong></p>
+
+        <p><a href="../assets/downloads/AI_Pattern_Decision_Record.pdf" target="_blank" rel="noopener" class="btn btn-outline">Download the Blank Record (PDF)</a></p>
+
+        <h2 id="ladder"><span class="gradient-text">Choose the Pattern: Earn Each Rung</span></h2>
+
+        <p>The first three lines of the record come from one rule. Microsoft puts it plainly: &ldquo;Use the lowest level of complexity that reliably meets your requirements.&rdquo; (<a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center</a>)</p>
+
+        <p>I read it as a ladder. Start at the bottom, and climb only when the work gives you a reason.</p>
+
+        <ol class="step-list">
+            <li><strong>Plain rules</strong> The logic is fixed and the input is clean. The insurer&rsquo;s required-document check sits here.</li>
+            <li><strong>One model call</strong> The input is messy, but the job is a single step. Recognizing a mixed pile of scans sits here.</li>
+            <li><strong>A model call with approved sources</strong> The answer has to come from your documents, and someone will ask where it came from.</li>
+            <li><strong>One agent with tools</strong> The next step depends on what the last one found, so you can&rsquo;t script the path.</li>
+            <li><strong>Several agents</strong> One agent can&rsquo;t do the job reliably, for example because parts of the work need separate permissions.</li>
+        </ol>
+
+        <p>The insurer needs rungs one and two. &ldquo;It runs every night&rdquo; is not a reason to climb, because a timer can start a plain model call. Neither is &ldquo;it writes a draft.&rdquo;</p>
+
+        <p><strong>The same test on a different case.</strong> My Roadmap to FDE site has <a href="https://fde.upendrakumar.com/example/#build" target="_blank" rel="noopener">an invented support assistant</a>. I rejected several cooperating agents there too, because the steps are fixed: authorize, retrieve, draft, check.</p>
+
+        <div class="glass-card" style="margin: 2rem 0; padding: 1.5rem 1.75rem;">
+            <p style="margin: 0; color: #e2e8f0;"><strong style="color: #7dd3fc;">The analogy.</strong> A recipe and a chef can both produce dinner. If the ingredients never change, the recipe is cheaper and gives the same result every night. You hire the chef for the nights when you don&rsquo;t know what will be in the fridge.</p>
+        </div>
+
+        <h3>If your case isn&rsquo;t document intake</h3>
+
+        <p>Match the main job to a row. The Azure column is a place to start looking, not a recommendation.</p>
+
+        <div class="table-scroll stack-table">
+            <table>
+                <thead><tr><th>Main job</th><th>Ask first</th><th>Azure starting point</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Main job">Answer from approved sources</td><td data-label="Ask first">Who owns the source, and how fresh is it?</td><td data-label="Azure starting point">Azure AI Search with a Foundry model</td></tr>
+                    <tr><td data-label="Main job">Pull facts out of files</td><td data-label="Ask first">Which fields matter, and what does an error cost?</td><td data-label="Azure starting point">Document Intelligence or Content Understanding</td></tr>
+                    <tr><td data-label="Main job">Sort work into queues</td><td data-label="Ask first">Which is worse: a miss or a false alarm?</td><td data-label="Azure starting point">One model call with a fixed list of answers</td></tr>
+                    <tr><td data-label="Main job">Work across tools on a changing path</td><td data-label="Ask first">Who approves each action?</td><td data-label="Azure starting point">Foundry Agent Service</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 id="deal-breakers"><span class="gradient-text">Clear the Deal&#8209;Breakers in Week One</span></h2>
+
+        <p>Some requirements remove an option outright, however well it scores elsewhere. Ask these four before anyone opens a diagram tool:</p>
+
+        <ul>
+            <li>Where may the data be stored and processed?</li>
+            <li>How long may a provider keep prompts, outputs and session history?</li>
+            <li>Whose account does the solution use when nobody is logged in?</li>
+            <li>Does the contract cover this specific feature, or only the product in general?</li>
+        </ul>
+
+        <p><strong>A current example.</strong> OpenAI&rsquo;s Agents API runs the agent&rsquo;s coordinating software for you. Its documentation says it &ldquo;currently supports data residency only in the United States and does not support Zero Data Retention.&rdquo; (<a href="https://developers.openai.com/api/docs/guides/agents-api" target="_blank" rel="noopener">OpenAI docs</a>, checked 31 December 2026)</p>
+
+        <p>If the insurer must keep files in the EU or India, that option is gone. Finding out takes five minutes in week one. In month three, it is a redesign.</p>
+
+        <h2 id="human-review"><span class="gradient-text">&ldquo;Human in the Loop&rdquo; Is Not a Control</span></h2>
+
+        <p>The phrase commits nobody to anything. &ldquo;Who decides&rdquo; becomes a control when it answers six questions. These are the insurer&rsquo;s answers.</p>
+
+        <div class="table-scroll stack-table">
+            <table>
+                <thead><tr><th>Question</th><th>Weak answer</th><th>Answer you can audit</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Question">Who reviews?</td><td data-label="Weak answer">&ldquo;The business&rdquo;</td><td data-label="Answer you can audit">The intake team lead, with a named deputy</td></tr>
+                    <tr><td data-label="Question">What triggers it?</td><td data-label="Weak answer">&ldquo;Risky cases&rdquo;</td><td data-label="Answer you can audit">Every flag on a file, before the customer is contacted</td></tr>
+                    <tr><td data-label="Question">What do they check?</td><td data-label="Weak answer">&ldquo;Quality&rdquo;</td><td data-label="Answer you can audit">The document really is missing, and this policy type requires it</td></tr>
+                    <tr><td data-label="Question">What if it fails?</td><td data-label="Weak answer">&ldquo;Escalate&rdquo;</td><td data-label="Answer you can audit">Correct the flag, or pass the file to the exceptions owner</td></tr>
+                    <tr><td data-label="Question">What if nobody answers?</td><td data-label="Weak answer">&ldquo;It goes through&rdquo;</td><td data-label="Answer you can audit">The file waits and the team lead is told. Silence never means yes</td></tr>
+                    <tr><td data-label="Question">What is recorded?</td><td data-label="Weak answer">&ldquo;Logs&rdquo;</td><td data-label="Answer you can audit">The flag, the decision, the reviewer and the reason</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p><strong>Not everything needs a person.</strong> Wayfair uses a model to correct product details. High-confidence changes go straight in, and the supplier is told. Low-confidence or high-risk changes wait for the supplier. (<a href="https://openai.com/index/wayfair" target="_blank" rel="noopener">OpenAI: Wayfair</a>, a vendor-published story)</p>
+
+        <p>The approval rule follows the cost of being wrong. For actions that matter, check permission before the tool runs. A log only tells you afterwards.</p>
+
+        <p>Reviewers get tired as well. <a href="https://fde.upendrakumar.com/resources/governance/#review-h" target="_blank" rel="noopener">When human review stops working</a> covers queue limits and checking the checkers.</p>
+
+        <h2 id="cost"><span class="gradient-text">Count the Cost per Good Result</span></h2>
+
+        <p>A factory doesn&rsquo;t judge a machine by its electricity bill. It divides everything spent, including inspection and scrap, by the units that pass. AI output deserves the same test.</p>
+
+        <p>Here is the arithmetic with <strong>made-up numbers</strong>: 200 files, and a checker who costs $30 an hour.</p>
+
+        <div class="table-scroll stack-table">
+            <table>
+                <thead><tr><th>Illustrative only</th><th>Option A: cheaper model</th><th>Option B: dearer model</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Item">Running cost, with retries</td><td data-label="Option A">$30</td><td data-label="Option B">$90</td></tr>
+                    <tr><td data-label="Item">Checking time per file</td><td data-label="Option A">5 minutes</td><td data-label="Option B">3 minutes</td></tr>
+                    <tr><td data-label="Item">Checking cost</td><td data-label="Option A">$500</td><td data-label="Option B">$300</td></tr>
+                    <tr><td data-label="Item">Good results</td><td data-label="Option A">140</td><td data-label="Option B">180</td></tr>
+                    <tr><td data-label="Item">Cost per good result</td><td data-label="Option A"><strong>$3.79</strong></td><td data-label="Option B"><strong>$2.17</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>Now push it. Option B&rsquo;s running cost could rise from $90 to about $381 before it lost to Option A. That is nearly 13 times what Option A costs to run.</p>
+
+        <p><strong>In this example, checking time and rejects matter far more than model price.</strong> Yours may differ, so test both options on the same files with the same pass mark before you negotiate over tokens.</p>
+
+        <p>To start with your own prices, use the <a href="https://fde.upendrakumar.com/resources/templates/" target="_blank" rel="noopener">cost-per-task calculator</a>. Then divide by the results that pass, not by every task you ran.</p>
+
+        <h2 id="when-agent"><span class="gradient-text">When I Would Start With an Agent</span></h2>
+
+        <p>The strongest objection to all this is that starting small can waste time. Sometimes that is right. I would begin with an agent in two cases.</p>
+
+        <ul>
+            <li><strong>The path clearly varies.</strong> You can already list cases where the next step depends on what the last one found.</li>
+            <li><strong>You are running an experiment to find out.</strong> It has an end date, test data and no write access.</li>
+        </ul>
+
+        <p>The insurer reaches the first case in version two. The system has to chase the customer, read the reply, check another system and decide what to do next. Now an agent earns its place.</p>
+
+        <p>It also brings new questions, and a new price. Who approves each message? What happens if a run stops halfway? Before retrying, the system must check what was already done, or the customer gets the same request twice.</p>
+
+        <h2 id="pressure-test"><span class="gradient-text">Pressure&#8209;Test Your Page in Eight Questions</span></h2>
+
+        <p>Tick a question only if the answer is written down. Your progress is saved in this browser.</p>
+
+        <div class="checklist-container">
+            <label class="checklist-item"><input type="checkbox"><span><strong>Work.</strong> Is the workflow described without naming a product, with a baseline?</span></label>
+            <label class="checklist-item"><input type="checkbox"><span><strong>Pattern.</strong> Can I say why the next simpler option is not enough?</span></label>
+            <label class="checklist-item"><input type="checkbox"><span><strong>Sources.</strong> Does every source have an owner?</span></label>
+            <label class="checklist-item"><input type="checkbox"><span><strong>Data.</strong> Do we know where the data may sit, and how long a provider may keep it?</span></label>
+            <label class="checklist-item"><input type="checkbox"><span><strong>Access.</strong> Is it clear whose account runs this, and what it may change?</span></label>
+            <label class="checklist-item"><input type="checkbox"><span><strong>Review.</strong> Is the reviewer named, with a trigger and a fallback?</span></label>
+            <label class="checklist-item"><input type="checkbox"><span><strong>Cost.</strong> Do we know how we will measure cost per good result?</span></label>
+            <label class="checklist-item"><input type="checkbox"><span><strong>Doubt.</strong> Does it say what evidence would change the choice?</span></label>
+        </div>
+
+        <h2 id="closing"><span class="gradient-text">The Rule I Would Hold To</span></h2>
+
+        <p style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; color: #f8fafc; font-weight: 700; line-height: 1.4; text-align: center; margin: 2rem 0;">No agent in the estimate until someone names the step we can&rsquo;t write down in advance.</p>
+
+        <p>If someone can name it, you know exactly where the agent belongs. If nobody can, you have just made the project cheaper, easier to test and easier to approve.</p>
+
+        <p><strong>What to do next:</strong> take one AI idea already in your pipeline and fill in the page. The lines you can&rsquo;t complete are your next customer conversation.</p>
+
+        <p><strong>Where it fits:</strong> in my <a href="https://fde.upendrakumar.com/" target="_blank" rel="noopener">Roadmap to FDE</a>, this page sits between the outcome spec from <a href="https://fde.upendrakumar.com/roadmap/discover/" target="_blank" rel="noopener">Discover</a> and the design review in <a href="https://fde.upendrakumar.com/roadmap/build/" target="_blank" rel="noopener">Build</a>.</p>
+
+        <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="../assets/downloads/AI_Pattern_Decision_Record.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download the Decision Record (PDF)</a>
+            <a href="2026-10-27-ai-presales-playbook-from-interest-to-next-step.html" class="btn btn-outline">Read the Discovery Post</a>
+        </div>
+
+        <h2 id="quick-answers"><span class="gradient-text">Questions Leaders Ask</span></h2>
+
+        <details class="faq-item" open>
+            <summary>What if the customer insists on an agent?</summary>
+            <div class="faq-body">
+                <p><strong style="color: #f8fafc;">Agree on the goal, then ask which step can’t be written down in advance.</strong> If they can name one, scope the agent to that step. If they can’t, offer version one without it, and write down what would trigger version two.</p>
+                <p class="caption"><a href="#when-agent">When I Would Start With an Agent &rarr;</a></p>
+            </div>
+        </details>
+        <details class="faq-item">
+            <summary>Who should own the decision record?</summary>
+            <div class="faq-body">
+                <p><strong style="color: #f8fafc;">One named person on the solution side, with a business owner who agrees to it.</strong> Security, delivery and commercial leads should each be able to challenge a line before the price goes out.</p>
+                <p class="caption"><a href="#decision-record">The Completed Decision Record &rarr;</a></p>
+            </div>
+        </details>
+        <details class="faq-item">
+            <summary>Does this slow a pursuit down?</summary>
+            <div class="faq-body">
+                <p><strong style="color: #f8fafc;">It moves a few hard questions earlier.</strong> You can draft the page in one working session. The open lines show what still needs an answer before you commit to a price.</p>
+                <p class="caption"><a href="#deal-cost">What the Wrong Pattern Does to the Deal &rarr;</a></p>
+            </div>
+        </details>
+
+        <h2 id="sources"><span class="gradient-text">Sources</span></h2>
+
+        <p class="caption">Checked on 31 December 2026. Product names, limits and regions change, so verify them before you rely on them.</p>
+
+        <ul>
+            <li><a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns" target="_blank" rel="noopener">Azure Architecture Center: AI agent orchestration patterns</a></li>
+            <li><a href="https://developers.openai.com/api/docs/guides/agents-api" target="_blank" rel="noopener">OpenAI docs: Agents API</a></li>
+            <li><a href="https://openai.com/index/wayfair" target="_blank" rel="noopener">OpenAI customer story: Wayfair</a> (25 September 2026)</li>
+        </ul>
+
+        <p class="caption">The views here are my own. The insurer is an example and the cost figures are illustrative.</p>
+
+        <!-- Social Share Section -->
+        <div class="social-share-container">
+            <p style="color: #94a3b8; font-size: 0.8rem; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700;">Spread the Insight</p>
+            <div class="social-share-buttons">
+                <a href="#" class="share-btn linkedin" onclick="shareOnLinkedIn(event)" title="Share on LinkedIn" aria-label="Share on LinkedIn">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="#" class="share-btn twitter" onclick="shareOnTwitter(event)" title="Share on X (Twitter)" aria-label="Share on Twitter">
+                    <i class="fab fa-x-twitter"></i> Twitter
+                </a>
+                <a href="#" class="share-btn facebook" onclick="shareOnFacebook(event)" title="Share on Facebook">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </a>
+                <button class="share-btn copy-link" onclick="copyPageLink(this)" title="Copy Link" aria-label="Copy Page Link">
+                    <i class="fas fa-link"></i> <span class="btn-text">Copy Link</span>
+                </button>
+            </div>
+        </div>
+
+        <script>
+            function shareOnLinkedIn(e) {
+                e.preventDefault();
+                const url = encodeURIComponent(window.location.href);
+                window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'width=600,height=600');
+            }
+
+            function shareOnTwitter(e) {
+                e.preventDefault();
+                const url = encodeURIComponent(window.location.href);
+                const text = encodeURIComponent(document.title);
+                window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank', 'width=600,height=400');
+            }
+
+            function shareOnFacebook(e) {
+                e.preventDefault();
+                const url = encodeURIComponent(window.location.href);
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'width=600,height=400');
+            }
+
+            function copyPageLink(btn) {
+                const url = window.location.href;
+                navigator.clipboard.writeText(url).then(() => {
+                    const btnText = btn.querySelector('.btn-text');
+                    const originalText = btnText.innerText;
+                    btnText.innerText = 'Copied!';
+                    btn.classList.add('copied');
+                    setTimeout(() => {
+                        btnText.innerText = originalText;
+                        btn.classList.remove('copied');
+                    }, 2000);
+                });
+            }
+        </script>
+
+        <!-- Back to Blog Button -->
+        <div style="text-align: center; margin: 4rem 0;">
+            <a href="../blog.html" class="btn btn-primary" style="display: inline-block; padding: 1rem 2rem;">
+                <i class="fas fa-arrow-left"></i> Back to Insights
+            </a>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Upendra Kumar. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/upendra-kumar-azure-ai/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn Profile">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/appliedailearner" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub Repository">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu handles are now in navbar-component.js
+    </script>
+
+    <script src="../js/particles.js" defer></script>
+    <script src="../js/main.js"></script>
+
+
+    <!-- Interactive Stateful Checklist -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pageKey = window.location.pathname.split('/').pop().replace('.html', '');
+            const checkboxes = document.querySelectorAll('.checklist-container input[type="checkbox"]');
+
+            checkboxes.forEach((cb, index) => {
+                const storageKey = `checklist_${pageKey}_${index}`;
+                if (localStorage.getItem(storageKey) === 'true') {
+                    cb.checked = true;
+                    cb.closest('label').style.opacity = '0.5';
+                }
+                cb.addEventListener('change', (e) => {
+                    localStorage.setItem(storageKey, e.target.checked);
+                    e.target.closest('label').style.opacity = e.target.checked ? '0.5' : '1';
+                });
+            });
+        });
+    </script>
+
+    <!-- ELI5 Smart Glossary Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const glossaryTerms = {
+                "ROI": "Return on Investment: what you get back compared with what you spent.",
+                "API": "Application Programming Interface: a doorway that lets one piece of software ask another for something.",
+                "agent": "Software that uses an AI model to choose its own next step and call tools until a goal is reached.",
+                "Zero Data Retention": "An arrangement where the AI provider does not keep your prompts and outputs after answering.",
+                "data residency": "A commitment about which country or region your data is stored in.",
+                "sandbox": "A sealed-off environment where an AI agent can run code without touching your other systems."
+            };
+
+            const contentBlock = document.querySelector('.blog-post-content');
+            if (contentBlock && glossaryTerms && Object.keys(glossaryTerms).length > 0) {
+                const terms = Object.keys(glossaryTerms).sort((a, b) => b.length - a.length);
+                const termsRegex = new RegExp(`\\b(${terms.join('|')})\\b`, 'g');
+
+                function replaceTextNodes(node) {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        const parent = node.parentNode;
+                        if (parent && parent.nodeName !== 'SCRIPT' && parent.nodeName !== 'STYLE' && parent.className !== 'eli5-term') {
+                            if (parent.closest && parent.closest('h1, h2, h3, h4, h5, h6, a, pre, code, figure, .lead')) {
+                                return;
+                            }
+                            const newHTML = node.nodeValue.replace(termsRegex, match => {
+                                const cleanTooltip = glossaryTerms[match].replace(/"/g, '&quot;');
+                                return `<span class="eli5-term" data-tooltip="${cleanTooltip}">${match}</span>`;
+                            });
+                            if (newHTML !== node.nodeValue) {
+                                const tempDiv = document.createElement('div');
+                                tempDiv.innerHTML = newHTML;
+                                while (tempDiv.firstChild) {
+                                    parent.insertBefore(tempDiv.firstChild, node);
+                                }
+                                parent.removeChild(node);
+                            }
+                        }
+                    } else {
+                        const children = Array.from(node.childNodes);
+                        children.forEach(replaceTextNodes);
+                    }
+                }
+                replaceTextNodes(contentBlock);
+            }
+        });
+    </script>
+    <script src="../js/glossary-tidy.js?v=2" defer></script>
+    <script src="../js/toc-tracker.js?v=1" defer></script>
+</body>
+</html>
