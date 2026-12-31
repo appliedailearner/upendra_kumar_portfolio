@@ -1,21 +1,21 @@
-# Promo pack: Make the AI Agent Earn Its Place
+# Promo pack: Pattern, Blueprint, Design: How Great Architects Scope AI Without Over-Engineering
 
 Post URL: https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html
 
 ## Beehiiv newsletter draft
 
 ```text
-Subject: Make the AI agent earn its place
+Subject: Pattern, blueprint, design: scope AI in that order
 
 Team,
 
-An AI agent is a cost you should have to justify.
+Scope AI in three steps: pick the pattern, sketch the blueprint, then design. Skip a step, and you price a guess.
 
-**Why it matters:** The pattern drives the estimate, the security review and the support model. Change it after the price is agreed, and someone has to absorb the difference.
+**Why it matters:** Teams either stay vague or design too much too soon. Both put a price on things nobody has checked.
 
 In my latest post, I break down:
 *   **The Example:** An insurer asks for an agent. Version one doesn't need one.
-*   **The Page:** A completed decision record, including the simpler option rejected and what would reverse the choice.
+*   **The Blueprint:** One completed page, including the simpler option rejected and what would reverse the choice.
 *   **The Rule:** No agent in the estimate until someone names the step we can't write down in advance.
 
 There is a blank copy of the page to download.
