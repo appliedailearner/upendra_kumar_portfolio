@@ -1,11 +1,11 @@
-# Promo pack: Before You Say "Agent," Write This One Page
+# Promo pack: Choose the AI Pattern Before the Blueprint
 
 Post URL: https://portfolio.upendrakumar.com/blog/2026-12-31-ai-architecture-patterns-before-you-say-agent.html
 
 ## Beehiiv newsletter draft
 
 ```text
-Subject: Before you say "agent," write this one page
+Subject: Choose the AI pattern before the blueprint
 
 Team,
 
